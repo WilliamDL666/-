@@ -1,0 +1,43 @@
+<div id="startOverlay" class="startOverlay" role="main" aria-label="帝王养成记">
+  <div class="coverScene"></div>
+  <div class="cinder" id="cinder" aria-hidden="true"></div>
+  <div class="fineFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="cornerTools">
+    <button class="roundTool" data-sound aria-label="音乐" title="音乐" data-glyph="sound"></button>
+    <button class="roundTool" data-config aria-label="设置" title="设置" data-glyph="gear"></button>
+    <button class="roundTool" data-full aria-label="全屏" title="全屏" data-glyph="expand"></button>
+  </div>
+  <div class="coverContent"><div class="volumeSign">宫　阙　绘　卷　·　行　旅　篇</div>
+    <div class="gameMark">
+      <h1>帝王养成记</h1><span class="imprint">大晟</span>
+    </div>
+    <div class="volume"><i></i><span>山河照夜</span><i></i></div>
+    <nav class="coverActions" aria-label="主菜单">
+      <button id="newGameBtn" class="lacquer primarySeal"><span data-glyph="palace"></span><b>开启新朝</b><small>四种出身</small><i></i></button>
+      <button id="continueBtn" class="lacquer"><span data-glyph="archive"></span><b>继续游戏</b><small id="resumeNote">读取存档</small><i></i></button>
+      <button data-walk="court" id="freeRoam" class="lacquer"><span data-glyph="lantern"></span><b>3D 漫游</b><small>六境行旅</small><i></i></button>
+      <button id="historyGate" class="lacquer"><span data-glyph="scroll"></span><b>历史演绎</b><small>贞观纪</small><i></i></button>
+    </nav>
+    <div id="lastPlay" class="lastPlay"></div>
+  </div>
+  <div class="coverFoot">
+    <button id="achieveBtn"><span data-glyph="scroll"></span>本纪图鉴</button>
+    <button id="guideStartBtn"><span data-glyph="book"></span>玩法说明</button>
+    <button data-command="saves"><span data-glyph="box"></span>存档管理</button>
+  </div>
+</div>
+<section id="origins" class="curtainPage" aria-label="选择登基剧本" hidden>
+  <div class="originWrap">
+    <header class="originTop"><button class="plain" id="originBack"><span data-glyph="back"></span>返回</button>
+      <div><small>大 晟 本 纪</small><h2>选择出身</h2></div>
+      <button class="roundTool" data-config aria-label="设置" data-glyph="gear"></button>
+    </header>
+    <div id="originCards" role="group" aria-label="四种登基剧本"></div>
+    <div class="originBottom">
+      <div id="originStory" aria-live="polite"></div>
+      <div class="originGo"><label><input type="checkbox" id="useGuide" checked> 开启新手指引</label>
+        <button id="coronate" class="lacquer primarySeal">登基临朝<i></i></button>
+      </div>
+    </div>
+  </div>
+</section>

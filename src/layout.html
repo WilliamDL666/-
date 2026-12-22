@@ -1,0 +1,843 @@
+@@COVER@@
+<div id="saveToast" class="saveToast">已保存</div>
+<div id="seasonFx" class="seasonFx">
+  <div class="mistAura"></div>
+  <div id="particleField" class="particleField"></div>
+</div>
+@@SHEETS@@
+@@WALK@@
+<div id="sceneCurtain" class="sceneCurtain">
+  <div class="sceneCurtainInner">
+    <div class="sceneSeal">景</div>
+    <div class="sceneCurtainTitle" id="sceneCurtainTitle">移驾</div>
+    <div class="sceneCurtainSub" id="sceneCurtainSub">宫门缓启 · 仪仗前行</div>
+  </div>
+</div>
+<div id="loadScene" class="loadScene">
+  <div class="loadPanel">
+    <h3>载入王朝中…</h3>
+    <div class="loadSceneText" id="loadSceneText">调阅中书省档案</div>
+    <div class="loadBar"><i id="loadBarFill"></i></div>
+    <div class="loadPercent" id="loadPercent">0%</div>
+  </div>
+</div>
+<div id="entryFx" class="entryFx" aria-hidden="true"><div class="entryRunes"></div></div>
+@@MANUAL@@
+@@FX@@
+<div class="wrap" id="palace" inert>
+@@HEADER@@
+<div class="navTabs">
+  <button class="active" data-page="main">御前</button>
+  <button data-page="war">战争与军队</button>
+  <button data-page="city">城镇发展</button>
+  <button data-page="tech">科技树</button>
+  <button data-page="court">朝堂官职</button>
+  <button data-page="harem">后宫宗室</button>
+  <button data-page="quests">任务</button>
+  <button data-page="modifier">修改器</button>
+  <button data-page="advisors">大臣问策</button>
+  <button data-page="qilin">麒麟阁</button>
+  <button data-page="intelligence">玄镜司</button>
+  <button data-page="cases">御前审案</button>
+  <button data-page="power">权力网络</button>
+  <button data-page="chronicle">朝野世情</button>
+  <button data-page="inbox">人物来信<span id="inboxBadge" class="unreadBadge" style="display:none">0</span></button>
+  <button data-page="world">天下地图</button>
+  <button data-page="incognito">皇城地图</button>
+  <button data-page="guide">玩法说明</button>
+</div>
+<div id="pageMasthead" class="pageMasthead">
+  <div class="pageMastheadIcon" id="pageMastheadIcon">👑</div>
+  <div class="pageMastheadCopy">
+    <div class="pageEyebrow" id="pageEyebrow">IMPERIAL COURT</div>
+    <h2 id="pageMastheadTitle">皇帝总览</h2>
+    <p id="pageMastheadSub">统筹朝政、军务、人物与天下局势。</p>
+  </div>
+  <div class="pageMastheadRight" id="pageMastheadRight"></div>
+</div>
+<div id="page-main" class="gamePage active">
+@@HALL@@
+<details class="fold"><summary>国势与朝会</summary>
+<section class="grid">
+  <div class="panel">
+    <h3>◆ 王朝数值</h3>
+    <div class="stats">
+      <div class="stat"><small>国库</small><b id="treasury">5000</b><div class="bar"><i id="pTreasury"></i></div></div>
+      <div class="stat"><small>民心</small><b id="people">62</b><div class="bar"><i id="pPeople"></i></div></div>
+      <div class="stat"><small>军力</small><b id="army">52</b><div class="bar"><i id="pArmy"></i></div></div>
+      <div class="stat"><small>威望</small><b id="prestige">42</b><div class="bar"><i id="pPrestige"></i></div></div>
+      <div class="stat"><small>才学</small><b id="talent">38</b><div class="bar"><i id="pTalent"></i></div></div>
+      <div class="stat"><small>健康</small><b id="health">88</b><div class="bar"><i id="pHealth"></i></div></div>
+      <div class="stat"><small>名臣数</small><b id="ministerCount">2</b><div class="bar"><i id="pMinisters"></i></div></div>
+      <div class="stat"><small>名妃数</small><b id="consortCount">1</b><div class="bar"><i id="pConsorts"></i></div></div>
+    </div>
+  </div>
+</section>
+<section class="panel" style="margin-top:16px">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+    <div>
+      <h3>◆ 今日朝会提醒</h3>
+      <div style="color:var(--muted);font-size:13px;max-width:900px">每天都可以先上朝听政。六部与重臣会汇报政务、军情、民情与外交，并直接告诉你今天更适合优先做什么。</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="courtDayMarker" class="miniBadge">政务日 · 初一</span><span id="courtStatusText" class="miniBadge">今日朝会：未举行</span>
+    </div>
+  </div>
+  <div id="dailyReminderList" class="dailyReminderList" style="margin-top:12px"></div>
+  <div id="dailyEventDigest" class="dailyEventDigest" aria-live="polite"></div>
+</section></details><details class="fold"><summary>因果史册</summary>
+<section class="panel" style="margin-top:16px">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+    <div>
+      <h3>◆ 因果史册 · 蝴蝶效应</h3>
+      <div style="color:var(--muted);font-size:13px;max-width:900px">随机事件不再一次性结束。你的选择可能在未来数月继续发酵，形成新的事件、长期增益或隐患。</div>
+    </div>
+    <span id="storyPendingBadge" class="miniBadge">暂无未决后续</span>
+  </div>
+  <div id="storyEffectList" class="storyEffectList" style="margin-top:12px"></div>
+  <div id="storyHistoryList" class="storyHistoryList" style="margin-top:12px"></div>
+</section>
+</details><details class="fold"><summary>名臣与后妃</summary>
+<section class="grid">
+  <div class="panel">
+    <h3>◆ 已入朝名臣</h3>
+    <div class="cards" id="ministerList"></div>
+  </div>
+  <div class="panel">
+    <h3>◆ 已册封名妃</h3>
+    <div class="cards" id="consortList"></div>
+  </div>
+</section></details><details class="fold"><summary>事件画廊</summary>
+<section class="panel" style="margin-top:18px">
+  <h3>◆ 随机事件图鉴</h3>
+  <div class="eventGrid" id="eventGallery"></div>
+</section></details>
+</div>
+<div id="page-war" class="gamePage">
+<section class="warWrap">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div>
+        <h3 style="margin-bottom:5px">◆ 兵部 · 天下征战</h3>
+        <div style="color:var(--muted);font-size:13px">训练军队、购买军械并进行多阶段战争推演；攻城不再直接结算，你可以根据军情选择部署、攻城方式和决胜策略。</div>
+      </div>
+      <button class="secondary" id="warGuideBtn">战争玩法说明</button>
+    </div>
+    <div class="warTop" style="margin-top:14px">
+      <div>
+        <div class="warStats">
+          <div class="warStat"><small>总兵力</small><b id="totalTroops">0</b></div>
+          <div class="warStat"><small>综合战力</small><b id="warPower">0</b></div>
+          <div class="warStat"><small>城防</small><b id="defensePower">0</b></div>
+          <div class="warStat"><small>控制城池</small><b id="ownedCities">1/7</b></div>
+        </div>
+        <h3 style="font-size:18px;margin-top:16px">兵种训练</h3>
+        <div class="armyGrid">
+          <div class="armyUnit">
+            <b>🛡️ 步兵 <span id="infantryNum">0</span></b>
+            <small>便宜稳定，攻守均衡。训练 500 人：国库 -260。</small>
+            <button data-train="infantry">训练 500 步兵 <span class="costHint">-260 金</span></button>
+          </div>
+          <div class="armyUnit">
+            <b>🏹 弓兵 <span id="archerNum">0</span></b>
+            <small>守城优秀，对攻城战有额外加成。训练 400 人：国库 -320。</small>
+            <button data-train="archer">训练 400 弓兵 <span class="costHint">-320 金</span></button>
+          </div>
+          <div class="armyUnit">
+            <b>🐎 骑兵 <span id="cavalryNum">0</span></b>
+            <small>昂贵但强势，野战与进攻能力最高。训练 300 人：国库 -420。</small>
+            <button data-train="cavalry">训练 300 骑兵 <span class="costHint">-420 金</span></button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:18px">军械库</h3>
+        <div class="shopGrid">
+          <div class="shopItem">
+            <b>⚔️ 精钢刀剑 Lv.<span id="swordLv">0</span></b>
+            <small>提高全军攻击力。每级 +7% 进攻战力。</small>
+            <button data-buy="sword">升级 · <span id="swordCost">500</span> 金</button>
+          </div>
+          <div class="shopItem">
+            <b>🏹 强弓劲弩 Lv.<span id="bowLv">0</span></b>
+            <small>提高弓兵与守城战力。每级 +8% 弓兵战力。</small>
+            <button data-buy="bow">升级 · <span id="bowCost">520</span> 金</button>
+          </div>
+          <div class="shopItem">
+            <b>🛡️ 玄铁甲胄 Lv.<span id="armorLv">0</span></b>
+            <small>降低战损，提高城防。每级 +8% 防御战力。</small>
+            <button data-buy="armor">升级 · <span id="armorCost">560</span> 金</button>
+          </div>
+          <div class="shopItem">
+            <b>🏰 攻城器械 Lv.<span id="siegeLv">0</span></b>
+            <small>云梯、冲车、投石机。每级 +10% 攻城战力。</small>
+            <button data-buy="siege">升级 · <span id="siegeCost">700</span> 金</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 style="font-size:18px;margin-top:18px">九州战图 · 攻城掠地</h3>
+    <div style="position:relative">
+  <div class="mapAtmosphere"><div class="mapCloud c1"></div><div class="mapCloud c2"></div><div class="mapCloud c3"></div></div>
+  <div class="cityGrid" id="cityGrid"></div>
+</div>
+    <div class="warnBox" style="margin-top:12px">
+      敌国并不会等你发展：每次“结束本月”后有约 <b>45%</b> 概率发生敌军入侵。城防越高、甲胄与弓兵越强，就越容易守住；守城失败会损失国库、民心与部分士兵。
+    </div>
+  </div>
+</section>
+</div>
+<div id="page-city" class="gamePage">
+  <section id="countyGate" aria-label="城镇走访"></section>
+<section class="panel" style="margin-top:18px">
+  <h3>京师建设</h3>
+  <div class="devStats">
+    <div class="devStat"><small>城镇等级</small><b id="cityLevel">1</b></div>
+    <div class="devStat"><small>人口</small><b id="population">20,000</b></div>
+    <div class="devStat"><small>繁荣度</small><b id="prosperity">35</b></div>
+    <div class="devStat"><small>粮仓</small><b id="grain">1200</b></div>
+  </div>
+  <div class="cityDevGrid">
+    <div class="devCard">
+      <h4>🏘️ 民居</h4>
+      <small>提升人口上限与税收基础。每级人口增长更快。</small>
+        <div class="progressLine"><i id="housingBar"></i></div>
+      <button data-build="housing">升级民居 Lv.<span id="housingLv">1</span> · <span id="housingCost">450</span> 金</button>
+    </div>
+    <div class="devCard">
+      <h4>🌾 农田</h4>
+      <small>提高粮食产量与民心稳定，是扩军与抗灾的重要基础。</small>
+      <div class="progressLine"><i id="farmBar"></i></div>
+      <button data-build="farm">扩建农田 Lv.<span id="farmLv">1</span> · <span id="farmCost">420</span> 金</button>
+    </div>
+    <div class="devCard">
+      <h4>🏪 市集</h4>
+      <small>提升商业税收与繁荣度，后期会显著增加国库月收入。</small>
+      <div class="progressLine"><i id="marketBar"></i></div>
+      <button data-build="market">扩建市集 Lv.<span id="marketLv">1</span> · <span id="marketCost">500</span> 金</button>
+    </div>
+    <div class="devCard">
+      <h4>🏯 城墙</h4>
+      <small>直接提高京师城防，并降低敌军攻城成功率。</small>
+      <div class="progressLine"><i id="wallBar"></i></div>
+      <button data-build="wall">加固城墙 Lv.<span id="wallLv">1</span> · <span id="wallCost">650</span> 金</button>
+    </div>
+    <div class="devCard">
+      <h4>📚 书院</h4>
+      <small>增加才学与科技点产出，科技树越往后越重要。</small>
+      <div class="progressLine"><i id="academyBar"></i></div>
+      <button data-build="academy">扩建书院 Lv.<span id="academyLv">1</span> · <span id="academyCost">600</span> 金</button>
+    </div>
+    <div class="devCard">
+      <h4>🏭 工坊</h4>
+      <small>减少军械升级成本，并提高攻城器械与甲胄效率。</small>
+      <div class="progressLine"><i id="workshopBar"></i></div>
+      <button data-build="workshop">扩建工坊 Lv.<span id="workshopLv">1</span> · <span id="workshopCost">700</span> 金</button>
+    </div>
+  </div>
+</section>
+</div>
+<div id="page-tech" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+    <div>
+      <h3 style="margin-bottom:5px">◆ 大晟科技树</h3>
+      <div style="color:var(--muted);font-size:13px">科技点主要来自书院、名臣和每月发展。不同科技会强化经济、农业、军队、城防与人才系统。</div>
+    </div>
+    <div class="res" style="min-width:130px"><small>当前科技点</small><b id="techPoints">0</b></div>
+  </div>
+  <div class="techTree" id="techTree" style="margin-top:14px"></div>
+</section>
+</div>
+<div id="page-court" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+    <div>
+      <h3>◆ 朝堂官职 · 任命百官</h3>
+      <div style="color:var(--muted);font-size:13px;margin-bottom:12px">从已招募的名臣中任命核心官职。不同职位会在每月结算时提供持续加成。你也可以每天先上朝，让大臣汇报今日政务、军情与建议。</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="courtStatusText2" class="miniBadge">今日朝会：未举行</span>
+      <button id="morningCourtBtn" type="button">开始今日朝会</button>
+    </div>
+  </div>
+  <div class="courtDashboard">
+    <div class="courtHeroPanel">
+      <div id="courtHeroImage" class="courtHeroImage"></div>
+      <div>
+        <h3 style="font-size:18px;margin:0 0 8px">今日奏报总览</h3>
+        <div id="courtHeroText" style="color:#c5b29a;line-height:1.75">尚未开始今日朝会。点击“开始今日朝会”，百官就会依次上奏军政民生诸事，并告诉你今天更适合优先做什么。</div>
+        <div id="courtSuggestionBadges" class="courtSuggestionBadges"></div>
+      </div>
+    </div>
+    <div id="courtReportGrid" class="courtReportGrid"></div>
+  </div>
+  <div style="margin-top:18px"></div>
+  <div id="officeGrid" class="officeGrid"></div>
+</section>
+</div>
+<div id="page-harem" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <h3>◆ 后宫 · 宠爱与皇嗣</h3>
+  <div class="subnav">
+    <button id="haremTabBtn">后宫名录</button>
+    <button id="childrenTabBtn">皇嗣宗室</button>
+  </div>
+  <div id="haremPane">
+    <div id="haremSystemList" class="haremGrid"></div>
+  </div>
+  <div id="childrenPane" style="display:none">
+    <div id="childList" class="childGrid"></div>
+  </div>
+</section>
+</div>
+<div id="page-quests" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <h3>◆ 主线任务与日常任务</h3>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:14px">完成任务可获得国库、威望、军力、科技点等奖励。主线推动王朝成长，日常任务每次新游戏重置。</div>
+  <h3 style="font-size:17px">主线任务</h3>
+  <div id="mainQuestList" class="questGrid"></div>
+  <h3 style="font-size:17px;margin-top:18px">日常任务</h3>
+  <div id="dailyQuestList" class="questGrid"></div>
+</section>
+</div>
+<div id="page-modifier" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <h3>◆ 辅助模式 · 数值修改器</h3>
+  <div class="warnBox" style="margin-bottom:14px">
+    这是单机辅助功能。觉得经营、战争或资源压力太高时，可以直接调整数值，不影响其他系统运行。
+  </div>
+  <div class="modifierPresetGrid">
+    <button class="modifierPreset" id="presetRelaxed" type="button">
+      <b>轻松模式</b>
+      <small>增加国库、粮食与行动力，但保留成长过程。</small>
+    </button>
+    <button class="modifierPreset" id="presetStory" type="button">
+      <b>剧情模式</b>
+      <small>大幅提高资源与兵力，更适合看事件、收集名臣名妃。</small>
+    </button>
+    <button class="modifierPreset" id="presetNormal" type="button">
+      <b>恢复推荐数值</b>
+      <small>恢复到正常开局附近的资源水平。</small>
+    </button>
+  </div>
+  <h3 style="font-size:17px;margin-top:18px">自定义数值</h3>
+  <div class="modifierGrid">
+    <label class="modifierField">国库（金）
+      <input id="modTreasury" type="number" min="0" max="99999999">
+    </label>
+    <label class="modifierField">粮食
+      <input id="modGrain" type="number" min="0" max="99999999">
+    </label>
+    <label class="modifierField">步兵
+      <input id="modInfantry" type="number" min="0" max="9999999">
+    </label>
+    <label class="modifierField">弓兵
+      <input id="modArcher" type="number" min="0" max="9999999">
+    </label>
+    <label class="modifierField">骑兵
+      <input id="modCavalry" type="number" min="0" max="9999999">
+    </label>
+    <label class="modifierField">每月行动力上限
+      <input id="modActions" type="number" min="1" max="20">
+    </label>
+    <label class="modifierField">民心
+      <input id="modPeople" type="number" min="0" max="100">
+    </label>
+    <label class="modifierField">军力
+      <input id="modArmy" type="number" min="0" max="100">
+    </label>
+    <label class="modifierField">威望
+      <input id="modPrestige" type="number" min="0" max="100">
+    </label>
+    <label class="modifierField">才学
+      <input id="modTalent" type="number" min="0" max="100">
+    </label>
+    <label class="modifierField">健康
+      <input id="modHealth" type="number" min="0" max="100">
+    </label>
+    <label class="modifierField">科技点
+      <input id="modTech" type="number" min="0" max="9999">
+    </label>
+  </div>
+  <div class="buttons" style="margin-top:14px">
+    <button class="primary" id="applyModifier" type="button">应用修改</button>
+    <button class="secondary" id="refreshModifier" type="button">读取当前数值</button>
+  </div>
+  <div id="modifierStatus" class="box" style="margin-top:12px">
+    当前未修改。所有修改会立即同步到顶部常驻资源 HUD。
+  </div>
+</section>
+</div>
+<div id="page-advisors" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <h3>◆ 大臣问策 · 识人用人</h3>
+  <div class="warnBox" style="margin-bottom:14px">
+    每位大臣都有可见属性：谋略、政务、军略、忠诚、清廉、判断力。属性越高，建议通常越可靠；判断力低、忠诚低的大臣可能给出夸大、冒进或偏私的建议。玩家需要自己判断该听谁。
+  </div>
+  <div id="ministerAdvisorGrid" class="ministerAdvisorGrid"></div>
+</section>
+</div>
+<div id="page-inbox" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <h3>◆ 人物来信 · 主动觐见</h3>
+  <div class="warnBox" style="margin-bottom:14px">
+    大臣和妃子会根据当前国势、关系、性格和过去的对话主动给你发消息。你也可以从来信中直接继续和对方聊天。
+  </div>
+  <div class="npcInboxPanel">
+    <div class="npcInboxList" id="npcInboxList"></div>
+    <div class="npcInboxDetail" id="npcInboxDetail">
+      <div class="npcThought">暂无选中的消息。</div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="page-qilin" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <div class="sysPageHead">
+    <div>
+      <h3>◆ 麒麟阁 · 御前密议</h3>
+      <div class="sysLead">麒麟阁只对皇帝负责。你可以从已入朝名臣中挑选五位核心顾问，围绕战争、财政、用人、党争、外交与情报进行私下议事。不同人物会按照自己的性格、派系、能力与记忆给出不同意见。</div>
+    </div>
+    <span class="systemSeal">御前密阁</span>
+  </div>
+  <div id="qilinCrisisBoard" class="crisisBoard"></div>
+  <div class="qilinLayout">
+    <div>
+      <h3 class="smallSysTitle">麒麟阁席位</h3>
+      <div id="qilinSeats" class="qilinSeats"></div>
+    </div>
+    <div class="qilinMeeting">
+      <h3 class="smallSysTitle">今日议题</h3>
+      <div class="qilinQuick" id="qilinQuick"></div>
+      <textarea id="qilinQuestion" maxlength="180" placeholder="例如：北燕值得现在开战吗？ / 朝中谁最需要防备？ / 现在国库应该优先花在哪里？"></textarea>
+      <button id="holdQilinCouncil" type="button">召开麒麟阁密议</button>
+      <div class="sysHint">每月第一次麒麟阁议事不消耗行动力；当月再次召集会消耗 1 点行动力。</div>
+    </div>
+  </div>
+  <div id="qilinResult" class="qilinResult"></div>
+</section>
+</div>
+<div id="page-intelligence" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <div class="sysPageHead">
+    <div>
+      <h3>◆ 玄镜司 · 皇帝直属情报机构</h3>
+      <div class="sysLead">玄镜司负责暗查朝臣、渗透党派、侦察外国、反间肃谍与宫中耳目。调查并非立刻得到答案：行动会持续 1～3 个月，机构等级越高，结果越快、置信度越高、误判越少。</div>
+    </div>
+    <span class="systemSeal darkSeal">密不示人</span>
+  </div>
+  <div id="intelStats" class="intelStats"></div>
+  <div class="intelGrid">
+    <div class="intelOpsCard">
+      <h3 class="smallSysTitle">朝臣调查</h3>
+      <select id="intelMinisterTarget"></select>
+      <div class="intelActionGrid">
+        <button data-intel-minister="assets">暗查财产</button>
+        <button data-intel-minister="letters">截查往来</button>
+        <button data-intel-minister="faction">追查党羽</button>
+      </div>
+      <div class="sysHint">调查可能发现贪墨、私党、外邦联系或反叛倾向，也可能证明对方清白。</div>
+    </div>
+    <div class="intelOpsCard">
+      <h3 class="smallSysTitle">列国谍报</h3>
+      <select id="intelCountryTarget"></select>
+      <div class="intelActionGrid">
+        <button data-intel-country="army">探查军力</button>
+        <button data-intel-country="court">渗透朝廷</button>
+        <button data-intel-country="disrupt">散布疑兵</button>
+      </div>
+      <div class="sysHint">没有情报时，世界地图只给出模糊军力判断；谍报等级越高，估算越接近真实值。</div>
+    </div>
+    <div class="intelOpsCard">
+      <h3 class="smallSysTitle">内部安全</h3>
+      <div class="intelActionGrid">
+        <button id="counterIntelBtn">反间肃谍</button>
+        <button id="upgradeIntelBtn">扩建玄镜司</button>
+        <button id="auditCourtBtn">全朝风险筛查</button>
+      </div>
+      <div class="sysHint">反间可以降低泄密与谋逆风险；扩建机构提高同时行动数、调查速度和报告置信度。</div>
+    </div>
+  </div>
+  <div class="intelColumns">
+    <div>
+      <h3 class="smallSysTitle">进行中的行动</h3>
+      <div id="intelOperations" class="intelOperations"></div>
+    </div>
+    <div>
+      <h3 class="smallSysTitle">密档与证据</h3>
+      <div id="intelReports" class="intelReports"></div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="page-cases" class="gamePage">
+  <section class="panel royalTrialPage">
+    <div class="royalTrialHeader"><div><span class="trialEngTitle">THE THRONE · IMPERIAL JUDGEMENT</span><h3>⚖ 御前审案 · 大理寺与三司会审</h3><p>市井传闻可以走进宫墙，变成关乎朝臣、地方与外邦的大案。先立案、再取证、举行会审，最后由皇帝作出裁决；每份判词都可能留下余波。</p></div><span class="trialRoyalSeal">御印 · 审慎用刑</span></div>
+    <div class="trialDash" id="royalCaseStats"></div>
+    <div class="trialWorkspace">
+      <aside class="trialDocket"><div class="trialSectionHead"><b>卷宗目录</b><small>选择案件</small></div><div id="royalCaseList"></div><div class="trialDocketFoot">案卷将按调查进展与最新发现更新。证据不足强行定罪会遭到朝野质疑。</div></aside>
+      <div class="trialContent"><div id="royalCaseHero"></div><div class="trialSectionHead"><b>案情与证据链</b><small>所有调查分支均会留下证据记录</small></div><div id="royalEvidenceTree"></div><div class="trialSectionHead" style="margin-top:15px"><b>三司会审 · 各方意见</b><small>朝臣意见不等于事实</small></div><div id="royalHearing"></div><div id="royalVerdictActions"></div></div>
+    </div>
+  </section>
+</div>
+<div id="page-power" class="gamePage">
+<section class="panel" style="margin-top:18px">
+  <div class="sysPageHead">
+    <div>
+      <h3>◆ 权力网络 · 皇权、军权与地方</h3>
+      <div class="sysLead">权力本身不是罪名。真正危险的是同一个人同时拥有朝堂声望、军权、地方人脉与私人部曲，却又对皇帝缺乏忠诚。这里展示的是你能够公开观察到的权势结构；隐藏的谋逆、贪腐与外邦联系仍需玄镜司调查。</div>
+    </div>
+    <span class="systemSeal">天下权衡</span>
+  </div>
+  <div id="powerSummary" class="powerSummary"></div>
+  <div class="powerColumns">
+    <div>
+      <h3 class="smallSysTitle">朝堂权力人物</h3>
+      <div id="powerMinisterList" class="powerMinisterList"></div>
+    </div>
+    <div>
+      <h3 class="smallSysTitle">军团与私人威望</h3>
+      <div id="militaryLoyaltyList" class="militaryLoyaltyList"></div>
+    </div>
+  </div>
+  <div class="powerColumns" style="margin-top:15px">
+    <div>
+      <h3 class="smallSysTitle">新附行省与总督</h3>
+      <div id="provinceList" class="provinceList"></div>
+    </div>
+    <div>
+      <h3 class="smallSysTitle">皇权制衡建议</h3>
+      <div id="balanceAdvice" class="balanceAdvice"></div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="page-world" class="gamePage">
+  <div class="journeyLink"><button data-walk="market" class="jadeBtn">走访东市</button><button data-walk="river" class="jadeBtn">出京 · 江南渡口</button><span>第一人称漫游　探问米价，乘舟过桥</span></div>
+<section class="panel" style="margin-top:18px">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+    <div>
+      <h3>◆ 天下地图 · 列国经营</h3>
+      <div style="color:var(--muted);font-size:13px;max-width:900px">这张舆图为游戏内原创地图。国家数量更多，且战争改为<strong>军团行军制</strong>：必须先建立军团，再沿相邻国家推进。只有与军团当前位置相邻的敌国才能攻打；太远的地方，必须先移动过去。<strong>每支军团每回合（每月）只能移动或攻打一次</strong>。</div>
+    </div>
+    <button class="secondary" id="worldGuideBtn">地图玩法说明</button>
+  </div>
+  <div class="worldLayout" style="margin-top:14px">
+    <div class="worldMapShell">
+      <div class="worldMapBg" style="background-image:url('art07.webp')"></div>
+      <svg class="worldRoadSvg" id="worldRoadSvg"></svg>
+      <div class="worldMapShade"></div>
+      <div id="worldCountryNodes"></div>
+      <div id="legionMapLayer" class="legionMapLayer"></div>
+      <div class="worldLegend"><span>绿色：已控制</span><span>紫色：友好</span><span>红色：敌对</span><span>金边：当前选中</span><span>蓝边：可移动到</span><span>红光：当前军团可攻击</span></div>
+    </div>
+    <aside class="worldSide">
+      <h3 id="worldCountryName">选择一个国家</h3>
+      <div class="countryHero" id="worldCountryHero"></div>
+      <div id="worldCountryDesc" style="color:#bda98a;line-height:1.65">点击地图上的国家查看详情。</div>
+      <div class="countryFacts" id="worldCountryFacts"></div>
+      <div class="relationBar"><i id="worldRelationBar" style="width:50%"></i></div>
+      <div id="worldNeighborLine" style="margin-top:8px;color:#bca98a;font-size:12px">相邻国家：—</div>
+      <div class="worldActions" id="worldCountryActions"></div>
+      <div class="worldLog" id="worldActionLog">请选择地图上的国家，并在下方选择军团。</div>
+    </aside>
+  </div>
+  <div class="grid" style="margin-top:16px;align-items:start">
+    <div class="panel legionPanelInner">
+      <h3>◆ 军团编制与驻地</h3>
+      <div class="warnBox" style="margin-bottom:12px">军团是你远征天下的核心单位。不同军团功能不同：有的善守，有的擅长攻城，有的机动力高，一次可跨越 4 格。<strong>行军只能穿过已控制领土</strong>，不能直接跳到遥远敌国脸上。</div>
+      <div id="legionCreateGrid" class="legionCreateGrid"></div>
+      <div id="legionSelectedInfo" class="legionSelectedInfo"></div>
+      <div id="legionList" class="legionList"></div>
+    </div>
+    <div class="panel">
+      <h3>◆ 世界操作提醒</h3>
+      <div class="box"><b>扩张路线</b><small>建议先从与你接壤、难度较低的小国打起，拿下后继续向外推进。</small></div>
+      <div class="box"><b>军团节奏</b><small>军团每月只能行动一次。想远征强国时，可先用高机动军团转移，再派攻城军团推进。</small></div>
+      <div class="box"><b>外交与旅游</b><small>旅游、谈判、和亲都会触发带插画的随机事件，能够改变关系、民心、威望和国库。</small></div>
+      <div class="box"><b>难度差异</b><small>大国、岛海国家、山地国家都更难攻取。兵力、军械、科技和合适的军团类型都很重要。</small></div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="page-incognito" class="gamePage">
+  <div class="journeyLink"><button data-walk="court" class="jadeBtn">步入皇城</button><button data-walk="market" class="jadeBtn">走访东市</button><button data-walk="river" class="jadeBtn">江南渡口</button><span>第一人称漫游　步行与交谈不耗行动</span></div>
+<section class="panel" style="margin-top:18px">
+  <div class="streetHead">
+    <div>
+      <h3>◆ 皇城市井 · 出宫漫游</h3>
+      <div class="streetLead">换上常服，到茶楼听风闻、去西市会客商。出门前先看今日的市井动静。</div>
+    </div>
+    <span class="streetSeal">天子微行</span>
+  </div>
+  <div id="streetStats" class="streetStats"></div>
+  <div class="capitalEntryHint"><b>皇城舆图</b>　点下方地名查看可办事项。想亲自走动，可点上方「步入皇城」进入 3D 漫游。</div>
+  <div class="capitalMapShell">
+    <div class="capitalMapHeader">
+      <div>
+        <div class="streetSectionTitle">皇城舆图 · 点击城区探索</div>
+        <div class="capitalMapSub">皇宫居中，官署、坊市、书院、寺庙、码头与民坊环城分布。不同城区会积累熟悉度、关系网和风险，熟悉后可解锁“深入暗访”。</div>
+      </div>
+      <div id="capitalMapMode" class="capitalMapMode">常服微行</div>
+    </div>
+    <div class="capitalMapViewport" aria-label="选择城区进行探索">
+    <div class="capitalMap" id="capitalMap">
+      <div class="capitalMapTips">选择地图上的地名查看详情。</div>
+      <div class="capitalRoad r1"></div><div class="capitalRoad r2"></div><div class="capitalRoad r3"></div>
+      <button class="capitalDistrict palace" data-district="palace"><span>皇宫</span><small>内廷 / 御前</small></button>
+      <button class="capitalDistrict ministries" data-district="ministries"><span>六部官署</span><small>官场 / 奏牍</small></button>
+      <button class="capitalDistrict academy" data-district="academy"><span>崇文书院</span><small>士林 / 名士</small></button>
+      <button class="capitalDistrict east" data-district="east"><span>东市</span><small>商会 / 珍玩</small></button>
+      <button class="capitalDistrict west" data-district="west"><span>西市</span><small>粮价 / 百业</small></button>
+      <button class="capitalDistrict temple" data-district="temple"><span>城隍庙</span><small>诉愿 / 民情</small></button>
+      <button class="capitalDistrict noble" data-district="noble"><span>朱雀坊</span><small>勋贵 / 世家</small></button>
+      <button class="capitalDistrict common" data-district="common"><span>永宁坊</span><small>民坊 / 生计</small></button>
+      <button class="capitalDistrict tea" data-district="tea"><span>听雨茶楼</span><small>风闻 / 包打听</small></button>
+      <button class="capitalDistrict clinic" data-district="clinic"><span>仁济医馆</span><small>疫病 / 名医</small></button>
+      <button class="capitalDistrict courier" data-district="courier"><span>四方驿馆</span><small>使臣 / 密函</small></button>
+      <button class="capitalDistrict dock" data-district="dock"><span>漕运码头</span><small>漕粮 / 走私</small></button>
+      <button class="capitalDistrict night" data-district="night"><span>永安夜市</span><small>江湖 / 暗线</small></button>
+      <div class="capitalMapLegend">大晟京师 · 华灯初上 · 点击地图地名探索</div>
+      <div class="capitalSceneOrnament">景元 · 皇都舆图</div>
+    </div>
+    </div>
+    <aside class="capitalSidePanel">
+      <div class="capitalSideKicker">CURRENT DISTRICT · 当前所在</div>
+      <div class="capitalSideHint">选择地图上的城区查看风物、人脉和可进行的探索。以下按钮均可操作。</div>
+      <div id="districtDetail" class="districtDetail"></div>
+      <div class="capitalSideActions">
+        <button type="button" data-capital-shortcut="broker">茶楼 · 包打听</button>
+        <button type="button" data-capital-shortcut="intel">玄镜司 · 核验密闻</button>
+        <button type="button" data-capital-shortcut="qilin">麒麟阁 · 御前密议</button>
+      </div>
+      <div class="capitalSideFooter" id="capitalSideFooter">城内风闻流转，虚实难辨。不要轻信任何单一消息来源。</div>
+    </aside>
+  </div>
+  <div class="streetMainGrid">
+    <div>
+      <div class="streetSectionTitle">皇城地点 · 快捷入口</div>
+      <div id="capitalStreetGrid" class="capitalStreetGrid"></div>
+    </div>
+    <div class="brokerPanel">
+      <div class="brokerPortrait">包</div>
+      <div>
+        <b>包打听</b>
+        <small>茶楼里没有他不知道的事——至少他自己是这么说的。消息可能是真的，也可能只是有人故意放出来的风声。</small>
+      </div>
+      <div id="brokerTrustLine" class="brokerTrustLine"></div>
+      <div class="brokerActions">
+        <button id="brokerTeaBtn" type="button">请客吃茶 · 50金</button>
+        <button id="brokerRumorBtn" type="button">买一条风闻 · 80金</button>
+        <button id="brokerSecretBtn" type="button">买一条密闻 · 180金</button>
+      </div>
+      <select id="brokerTargetSelect"></select>
+      <button id="brokerTargetBtn" class="brokerTargetBtn" type="button">定向打听 · 220金</button>
+      <div class="sysHint">包打听提供的是“线索”，不是判决。涉及朝臣或外国的消息可以送玄镜司继续核验。</div>
+    </div>
+  </div>
+  <div class="streetTwoCol">
+    <div>
+      <div class="streetSectionTitle">市井风闻簿</div>
+      <div id="streetRumorList" class="streetRumorList"></div>
+    </div>
+    <div>
+      <div class="streetSectionTitle">游历见闻录</div>
+      <div id="travelJournal" class="travelJournal"></div>
+    </div>
+  </div>
+  <div class="streetSectionTitle" style="margin-top:18px">地方微服</div>
+  <div class="warnBox" style="margin-bottom:12px">第一次出宫会消耗 1 点行动力，但当月会得到 2 次额外“顺路漫游”机会，所以一次出宫可以连续逛几个地方。之后继续远行才会再次消耗行动力。</div>
+  <div class="visitRegionGrid" id="visitRegionGrid"></div>
+</section>
+</div>
+<div id="page-chronicle" class="gamePage"><section class="panel" style="margin-top:18px"><div class="sysPageHead"><div><h3>◆ 朝野世情 · 天下自有故事</h3><div class="sysLead">人物并非只在等待召见。每月朝臣与妃嫔会自主行动，玄镜司会收到真假交错的谍报，皇城奇遇也可能延续数月。所有变化会在此留档。</div></div><span class="systemSeal">世情长卷</span></div></section><div id="lwChronicleContent"></div></div>
+<div id="page-guide" class="gamePage" hidden></div></div>
+<div id="actionSceneToast" class="actionSceneToast" aria-live="polite">
+  <img id="actionSceneImage" alt="行动插画">
+  <div class="actionSceneInfo">
+    <b id="actionSceneTitle">行动</b>
+    <small id="actionSceneText"></small>
+    <span class="actionSceneTag">宫廷行动插画</span>
+  </div>
+</div>
+<div id="legionActionModal" class="legionActionModal">
+  <div class="legionActionPanel">
+    <div class="legionActionHead">
+      <div>
+        <h3 id="legionActionTitle">军团行动</h3>
+        <small id="legionActionSub">选择军团行动或任命主将</small>
+      </div>
+      <button class="secondary" id="closeLegionAction" type="button" style="margin-left:auto">关闭</button>
+    </div>
+    <div id="legionActionStats" class="legionActionStats"></div>
+    <div class="commanderPanel">
+      <h3 style="font-size:17px;margin:0 0 8px">主将</h3>
+      <div id="commanderDetail"></div>
+      <div class="commanderSelect">
+        <select id="commanderSelect"></select>
+        <button id="assignCommander" type="button">任命主将</button>
+      </div>
+      <div class="commanderPowerNote">将领的军略、谋略、判断力和忠诚会影响军团进攻、防御、攻城效率与战损。名将还可能拥有专属军团特性。</div>
+    </div>
+    <h3 style="font-size:17px;margin:16px 0 7px">本月可移动</h3>
+    <div id="legionMoveTargets" class="legionTargetGrid"></div>
+    <h3 style="font-size:17px;margin:16px 0 7px">可攻打目标</h3>
+    <div id="legionAttackTargets" class="legionTargetGrid"></div>
+  </div>
+</div>
+<div id="warSimModal" class="warSimModal">
+  <div class="warSimPanel">
+    <div id="warHero" class="warHero">
+      <div class="topdownBattleWrap" aria-hidden="true">
+        
+<div class="animeBattleScene" id="animeBattleScene" aria-hidden="true">
+  <div class="animeBattleBackdrop" style="background-image:url('art08.webp')"></div>
+  <canvas id="animeBattleCanvas"></canvas>
+  <div class="animeBattleOverlay"></div>
+</div>
+<div class="onlineBattleShade"></div>
+<canvas id="battlefieldCanvas"></canvas>
+        <div class="battlefieldLegend">
+          <span class="ours"><i></i>我军</span>
+          <span class="enemy"><i></i>敌军</span>
+          <span class="archer"><i></i>弓兵</span>
+          <span class="cav"><i></i>骑兵</span>
+        </div>
+      </div>
+      <div class="warRealAudio">
+        <span>在线战争 BGM</span><span>真实马蹄</span><span>金属碰撞</span>
+      </div>
+      <div class="warAnimLayer" aria-hidden="true">
+        <div class="arrowRain" id="arrowRain"></div>
+        <div class="cavalryTrack">
+          <div class="horse" style="animation-delay:-.2s"></div>
+          <div class="horse" style="animation-delay:-1.15s;bottom:8px;transform:scale(.84)"></div>
+          <div class="horse" style="animation-delay:-2.25s;bottom:18px;transform:scale(.72)"></div>
+          <div class="horse" style="animation-delay:-3.1s;bottom:4px;transform:scale(.9)"></div>
+        </div>
+        <div class="dustCloud"></div>
+        <div class="swordFlash"></div>
+      </div>
+      <div class="warBanner"></div>
+      <div class="battleDuelStage" aria-hidden="true">
+        <div class="armySide left">
+          <span class="soldier"></span><span class="soldier"></span><span class="soldier"></span>
+          <span class="soldier"></span><span class="soldier"></span><span class="soldier"></span>
+          <span class="soldier"></span><span class="soldier"></span>
+        </div>
+        <div class="armySide right">
+          <span class="soldier"></span><span class="soldier"></span><span class="soldier"></span>
+          <span class="soldier"></span><span class="soldier"></span><span class="soldier"></span>
+          <span class="soldier"></span><span class="soldier"></span>
+        </div>
+        <div class="clashBurst"></div>
+        <div class="clashSlash"></div>
+        <div class="clashSlash s2"></div>
+        <div class="battleFrontDust"></div>
+      </div>
+      <span class="warEmber" style="left:18%;bottom:0;animation-delay:-1s"></span>
+      <span class="warEmber" style="left:36%;bottom:0;animation-delay:-2.2s"></span>
+      <span class="warEmber" style="left:67%;bottom:0;animation-delay:-.4s"></span>
+      <span class="warEmber" style="left:82%;bottom:0;animation-delay:-3.1s"></span>
+      <div class="warHeroContent">
+        <h2 id="warTargetTitle">兵临城下</h2>
+        <p id="warTargetDesc"></p><span class="warAudioBadge"><i></i>战争音乐 · 弓箭 / 铁蹄 / 战鼓动态音效</span>
+      </div>
+    </div>
+    <div class="warBody">
+      <div class="warForecast" id="warForecast"></div>
+      <div class="battlePhase">
+        <h3 id="warPhaseTitle">战前军议</h3>
+        <p id="warPhaseText">根据军情选择策略。不同选择会改变胜负倾向和战损。</p>
+        <div class="tacticGrid" id="tacticGrid"></div>
+      </div>
+      <div class="battleLedger" id="battleLedger">尚未作出战术决策。</div>
+      <div class="warActions">
+        <button class="warSkip" id="skipBattleSim" type="button">跳过推演 · 自动结算</button>
+        <button class="warCancel" id="cancelBattle" type="button">取消出征</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="warGrandCut" class="warGrandCut">
+  <div id="warGrandBg" class="warGrandBg"></div>
+  <div class="warGrandShade"></div><div class="grandBattleCanvasWrap"><canvas id="grandBattleCanvas"></canvas></div>
+  <div class="grandArmyLines" aria-hidden="true">
+    <span class="line left" style="bottom:20%"></span>
+    <span class="line right" style="bottom:35%"></span>
+    <span class="line left" style="bottom:55%"></span>
+    <span class="line right" style="bottom:70%"></span>
+  </div>
+  <div class="warAnimLayer" aria-hidden="true">
+    <div class="arrowRain" id="grandArrowRain"></div>
+    <div class="cavalryTrack" style="bottom:9%">
+      <div class="horse" style="animation-delay:-.3s"></div>
+      <div class="horse" style="animation-delay:-1.4s;bottom:12px"></div>
+      <div class="horse" style="animation-delay:-2.5s;bottom:20px"></div>
+    </div>
+    <div class="dustCloud"></div>
+    <div class="swordFlash"></div>
+  </div>
+  <div class="warGrandTitle">
+    <div class="big" id="warGrandBig">大军出征</div>
+    <div class="warGrandLine"></div>
+    <div class="sub" id="warGrandSub">旌旗蔽日 · 万军齐发</div>
+    <div class="warGrandProgress"><i id="warGrandFill"></i></div>
+  </div>
+</div>
+<div id="advisorModal" class="advisorModal">
+  <div class="advisorPanel">
+    <div class="advisorHeader">
+      <img id="advisorPortrait" alt="大臣立绘">
+      <div>
+        <b id="advisorName">大臣问策</b>
+        <small id="advisorMeta"></small>
+      </div>
+      <button class="secondary" id="closeAdvisor" type="button" style="margin-left:auto">关闭</button>
+    </div>
+    <div id="advisorSituation" class="advisorSituation"></div>
+    <div id="advisorPersona" class="personaBox"></div>
+    <div class="advisorQuick">
+      <button type="button" data-advice-topic="economy">国库不够怎么办？</button>
+      <button type="button" data-advice-topic="war">现在该打哪座城？</button>
+      <button type="button" data-advice-topic="army">怎么提升军力？</button>
+      <button type="button" data-advice-topic="people">民心怎么提高？</button>
+      <button type="button" data-advice-topic="tech">科技先点什么？</button>
+    </div>
+    <div id="advisorChat" class="advisorChat"></div>
+    <form id="advisorForm" class="advisorForm">
+      <input id="advisorInput" maxlength="140" placeholder="例如：我现在只有 3000 金，该先练兵还是建设？">
+      <button type="submit">问策</button>
+    </form>
+  </div>
+</div>
+<div id="dialogueModal" class="dialogueModal">
+  <div class="dialoguePanel">
+    <div class="dialogueHead">
+      <img id="dialoguePortrait" alt="妃子立绘">
+      <div>
+        <b id="dialogueName">宫中对话</b>
+        <small id="dialogueMeta">与她闲谈几句</small>
+      </div>
+      <button class="secondary" id="closeDialogue" type="button" style="margin-left:auto">关闭</button>
+    </div>
+    <div id="dialoguePersona" class="personaBox"></div>
+    <div id="chatLog" class="chatLog"></div>
+    <form id="chatForm" class="chatComposer">
+      <input id="chatInput" maxlength="120" placeholder="例如：今日心情如何？ / 你觉得朝中谁可信？ / 想去哪里走走？">
+      <button type="submit">与她说话</button>
+    </form>
+    <div class="haremResult" id="haremResult"></div>
+  </div>
+</div>
+<div class="modal" id="modal">
+  <div class="dialog">
+    <img id="eventImage" class="eventIllustration" alt="事件插画"/>
+    <h4 id="eventTitle">事件</h4>
+    <p id="eventText"></p>
+    <div class="choices" id="choices"></div>
+  </div>
+</div>
+@@SCRIPTS@@
+

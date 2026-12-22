@@ -1,0 +1,1389 @@
+/* 兼容 320 像素的手机、平板与低高度横屏 */
+@media (max-width: 1280px) {
+  :root {
+    --head: 70px;
+    --spine: 78px;
+  }
+  #palace #rulerArt {
+    width: 49px;
+    height: 49px;
+  }
+  #palace #reignName {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  #palace .barTools {
+    gap: 4px;
+  }
+  #palace .barTools button {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+  }
+  #palace .barTools #homeReturn {
+    min-width: 56px;
+    font-size: 14px;
+  }
+  #palace .casePage #chapterClue {
+    font-size: 15px;
+  }
+  #palace .headLine .emblem {
+    gap: 9px;
+  }
+  #palace .countLine > div {
+    gap: 4px;
+  }
+  #palace .countLine > div i svg {
+    width: 14px;
+  }
+  #palace .countLine b {
+    font-size: 16px;
+  }
+  .deskActions {
+    grid-template-columns: 106px minmax(0, 1fr) 140px;
+  }
+  .deskLatest,
+  .goalLine {
+    font-size: 13px;
+  }
+  .deskLatest b {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  #palace .countLine > div i {
+    display: none;
+  }
+  #palace .countLine > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  #palace #rulerArt {
+    width: 42px;
+    height: 42px;
+  }
+  #palace #reignName {
+    font-size: 14px;
+  }
+  #palace #persistentHud.imperialBar {
+    grid-template-columns: 211px minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 0 14px;
+  }
+  #palace .countLine > div + div {
+    border: none;
+  }
+  #palace #hintStrip b {
+    display: none;
+  }
+  .imperialScroll {
+    width: 232px;
+  }
+  .casePage {
+    padding: 12px;
+  }
+  .caseBanner {
+    height: 136px;
+  }
+  .caseBanner div {
+    padding: 12px;
+  }
+  .casePage #chapterClue {
+    font-size: 15px;
+  }
+  .courtPointer {
+    left: 46%;
+  }
+  .deskActions {
+    grid-template-columns: 94px minmax(0, 1fr) 122px;
+  }
+  #palace #nextMonth {
+    width: 93px;
+  }
+  #palace #nextMonth b {
+    font-size: 24px;
+  }
+  #royalDuties b {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+  .deskLine {
+    gap: 12px;
+  }
+  .messages {
+    gap: 8px;
+  }
+  body[data-page="main"] #palace #hintStrip {
+    font-size: 13px;
+    right: 268px;
+    max-width: none;
+    gap: 7px;
+    width: auto;
+  }
+}
+@media (max-width: 940px) {
+  :root {
+    --head: 98px;
+    --spine: 67px;
+    --row: 39px;
+    --desk: 116px;
+  }
+  #palace #persistentHud.imperialBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 51px 47px;
+    gap: 0;
+    padding: 0 13px;
+  }
+  #palace .headLine .emblem {
+    grid-area: 1/1;
+    justify-self: start;
+    gap: 9px;
+  }
+  #palace .barTools {
+    grid-area: 1/2;
+    gap: 6px;
+  }
+  #palace .barTools button {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+  }
+  #palace #rulerArt {
+    width: 37px;
+    height: 37px;
+  }
+  #palace .dragonName {
+    gap: 13px;
+    flex-direction: row;
+    align-items: center;
+  }
+  #palace #reignName {
+    font-size: 16px;
+  }
+  #palace .reignDay {
+    font-size: 14px;
+  }
+  #palace .countLine {
+    grid-area: 2/1/3/3;
+    height: 100%;
+    border-top: 1px solid #8f77455c;
+  }
+  #palace .countLine > div {
+    font-size: 12px;
+    gap: 2px;
+  }
+  #palace .countLine b {
+    font-size: 15px;
+  }
+  #palace .countLine > div + div {
+    border-left: 1px solid #a7895352;
+  }
+  #palace #monthActionBadge b {
+    font-size: 18px;
+  }
+  .deskActions {
+    grid-template-columns: 86px minmax(0, 1fr) 105px;
+  }
+  #palace #nextMonth {
+    width: 77px;
+  }
+  #palace #nextMonth b {
+    font-size: 22px;
+  }
+  .imperialScroll {
+    width: 207px;
+  }
+  #palace .caseActions .jadeBtn {
+    min-height: 36px;
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+  #palace .caseActions .plain {
+    padding: 4px;
+    font-size: 14px;
+  }
+  #palace .casePage #chapterClue {
+    font-size: 14px;
+  }
+  .caseBanner {
+    height: 105px;
+    min-height: 0;
+  }
+  .caseBanner h2 {
+    font-size: 24px;
+  }
+  .caseBanner small {
+    font-size: 12px;
+  }
+  .courtPointer {
+    left: 43%;
+  }
+  body[data-page="main"] #palace #hintStrip {
+    right: 240px;
+    left: 95px;
+  }
+  .deskLine .goalLine {
+    max-width: 60%;
+  }
+  #royalDuties b {
+    font-size: 15px;
+  }
+  #royalDuties button img {
+    height: 48px;
+  }
+  body #palace #openCourtFromMain {
+    padding: 8px 21px !important;
+  }
+  #openCourtFromMain #courtCopy {
+    font-size: 12px;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --head: 131px;
+    --dockTop: 49px;
+    --row: 39px;
+    --desk: 184px;
+  }
+  #palace:not(:has(#page-main.active)) {
+    padding: 0 9px 36px;
+  }
+  #palace #persistentHud.imperialBar {
+    grid-template-rows: 53px 78px;
+    padding: 0 11px;
+  }
+  #palace #rulerArt {
+    width: 36px;
+    height: 36px;
+  }
+  #palace .dragonName {
+    flex-direction: column;
+    gap: 3px;
+    align-items: start;
+  }
+  #palace #reignName {
+    font-size: 14px;
+    font-weight: 600;
+    display: block !important;
+  }
+  #palace .reignDay {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #palace .barTools {
+    gap: 5px;
+  }
+  #palace .barTools button {
+    height: 33px;
+    width: 33px;
+    min-width: 33px;
+  }
+  #palace .barTools #homeReturn {
+    min-width: 42px;
+  }
+  #palace .barTools #homeReturn svg {
+    display: none;
+  }
+  #palace .barTools button svg {
+    width: 17px;
+    height: 17px;
+  }
+  #palace .countLine {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr;
+  }
+  #palace .countLine > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    position: static;
+  }
+  #palace .countLine b {
+    font-size: 14px;
+    line-height: 1;
+  }
+  #palace .countLine > div:nth-child(5) {
+    border: 0;
+  }
+  body[data-page="main"] #palace .gameNavShell {
+    position: relative;
+    inset: auto;
+    display: grid;
+    width: 100%;
+    height: var(--dockTop);
+    grid-template-columns: minmax(0, 1fr) 54px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #8b7449;
+    outline: none;
+    border-radius: 0;
+    margin: 0;
+  }
+  body[data-page="main"] #palace .gameNavShell .navTabs {
+    display: flex !important;
+    grid-area: 1/1 !important;
+    flex-direction: row;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+  }
+  body[data-page="main"] #palace .gameNavShell .navTabs button[data-page] {
+    width: auto !important;
+    flex: 1 0 auto !important;
+    min-width: max(48px, 11.7vw) !important;
+    height: 100% !important;
+    font-size: 13px !important;
+    gap: 2px;
+    padding: 3px !important;
+    letter-spacing: 0 !important;
+  }
+  body[data-page="main"]
+    #palace
+    .gameNavShell
+    .navTabs
+    button[data-page]:after {
+    display: none !important;
+  }
+  body[data-page="main"] #palace .gameNavShell svg {
+    width: 18px;
+    height: 18px;
+  }
+  body[data-page="main"] #palace .gameNavShell #allMinistries {
+    grid-area: 1/2;
+    font-size: 13px !important;
+    border-left: 1px solid #9077507a;
+    height: 100%;
+    gap: 2px;
+    padding: 0 !important;
+  }
+  #palace .gameNavShell #allMinistries svg {
+    flex: none;
+  }
+  body[data-page="main"] #palace #hintStrip {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 100%;
+    gap: 6px;
+    text-align: left;
+    width: 100%;
+    padding: 6px 9px;
+    border: 0;
+    border-bottom: 1px solid #9c8458;
+    border-radius: 0;
+  }
+  #palace #hintStrip,
+  #palace #fieldClue {
+    font-size: 13px;
+    gap: 5px;
+    padding: 7px;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  #palace #hintStrip button {
+    font-size: 12px;
+    min-height: 33px;
+    padding: 5px 6px;
+    white-space: normal;
+    max-width: 102px;
+    flex-shrink: 0;
+  }
+  #palace #fieldClue button {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  #palace #hintStrip span {
+    flex: 1;
+  }
+  #palace #hintStrip button.plain {
+    width: 35px;
+    padding: 2px 1px;
+  }
+  #palace #fieldClue span {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .innerYard {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+    background: #0e2530;
+    overflow: hidden;
+  }
+  .mountains {
+    height: clamp(213px, 30dvh, 323px);
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+  }
+  .mountains:after {
+    background: linear-gradient(
+      0deg,
+      #031923bc,
+      transparent 34%,
+      transparent 81%,
+      #161e2733
+    );
+  }
+  #hallPainting {
+    object-position: 49% 53%;
+  }
+  .visits {
+    position: relative;
+    inset: auto;
+    height: clamp(213px, 30dvh, 323px);
+    width: 100%;
+  }
+  .courtPointer {
+    top: 37%;
+    left: 50%;
+  }
+  body #palace #openCourtFromMain {
+    gap: 2px !important;
+    min-height: 46px !important;
+    padding: 8px 19px !important;
+  }
+  .courtPointer > i {
+    height: 14px;
+  }
+  #openCourtFromMain .hallName {
+    font-size: 21px;
+  }
+  #openCourtFromMain #courtCopy {
+    font-size: 11px;
+  }
+  #openCourtFromMain:after,
+  #openCourtFromMain:before {
+    width: 4px;
+    height: 4px;
+    left: 8px;
+  }
+  #openCourtFromMain:after {
+    left: auto;
+    right: 8px;
+  }
+  .messages {
+    bottom: 10px;
+    left: 10px;
+    gap: 7px;
+  }
+  #palace button.messageLink {
+    font-size: 13px;
+    padding: 6px 11px;
+    min-height: 34px;
+  }
+  #palace button.messageLink .insignia {
+    width: 16px;
+    height: 16px;
+  }
+  .imperialScroll {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    transform: none;
+    margin: 0;
+    border-block: 1px solid #c1a260;
+  }
+  .imperialScroll:before,
+  .imperialScroll:after {
+    display: none;
+  }
+  #chapterBoard {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    min-height: 119px;
+    align-items: stretch;
+    border: none;
+  }
+  .caseBanner {
+    height: auto;
+    min-height: 100%;
+  }
+  .caseBanner div {
+    padding: 10px 9px;
+  }
+  .caseBanner h2 {
+    font-size: clamp(19px, 5.25vw, 27px);
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  .caseBanner small {
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .casePage {
+    padding: 10px 10px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #palace .casePage #chapterClue {
+    margin: 6px 0;
+    font-size: 14px;
+    line-height: 1.48;
+    min-height: 0;
+  }
+  #palace .caseActions .plain {
+    padding: 4px 2px;
+  }
+  .casePage #chapterMarks {
+    height: 3px;
+  }
+  #palace .caseActions .jadeBtn {
+    min-height: 35px;
+  }
+  .deskLine {
+    height: auto;
+    flex-flow: column;
+    gap: 0;
+    align-items: stretch;
+    padding: 0 11px;
+  }
+  .goalLine,
+  .deskLine .goalLine {
+    font-size: 12px;
+    max-width: none;
+    justify-content: space-between;
+    line-height: 1.4;
+    gap: 4px;
+    padding: 4px 0;
+  }
+  .goalLine > span {
+    white-space: normal;
+  }
+  .deskLine #yearButton {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .deskLine .deskLatest {
+    font-size: 12px;
+    flex: none;
+    height: 32px;
+    min-height: 32px;
+    order: 2;
+    display: flex;
+    gap: 6px;
+    border-top: 1px solid #927a4c52;
+  }
+  .deskLine .deskLatest b {
+    display: inline;
+  }
+  .deskLine .deskLatest i {
+    width: 16px;
+  }
+  .deskActions {
+    height: var(--desk);
+    grid-template-columns: 1fr 83px;
+    grid-template-rows: 40% 60%;
+    grid-template-areas: "duties rem" "duties move";
+    order: -1;
+  }
+  #palace #monthActionBadge {
+    grid-area: rem;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  #palace #monthActionBadge b {
+    font-size: 17px;
+  }
+  #monthActionBadge .restLabel {
+    font-size: 14px;
+  }
+  #jadePips {
+    height: 10px;
+    gap: 6px;
+  }
+  #jadePips i {
+    width: 7px;
+    height: 7px;
+  }
+  #palace #nextMonth {
+    grid-area: move;
+    width: 59px;
+    margin-top: -6px;
+  }
+  #palace #nextMonth b {
+    font-size: 17px;
+  }
+  #palace #nextMonth i {
+    inset: -7px;
+  }
+  #palace #nextMonth:before,
+  #palace #nextMonth:after {
+    width: 5px;
+    height: 5px;
+    left: -8px;
+    top: calc(50% - 3px);
+  }
+  #palace #nextMonth:after {
+    left: auto;
+    right: -8px;
+  }
+  #royalDuties {
+    grid-area: duties;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+  }
+  #royalDuties button[data-act] {
+    gap: 3px;
+    padding: 5px 0;
+  }
+  #royalDuties button img {
+    height: 40px;
+  }
+  #royalDuties b {
+    font-size: clamp(14px, 3.73vw, 18px);
+    letter-spacing: 0;
+  }
+  #royalDuties small {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .belowLeads {
+    gap: 6px;
+  }
+  .belowLeads button {
+    font-size: 14px;
+    padding: 7px 9px;
+  }
+  .belowLeads > span {
+    font-size: 22px;
+  }
+  .volumeSign {
+    margin: 0 0 6px;
+    font-size: 12px;
+  }
+  body #palace #pageMasthead {
+    min-height: 92px;
+    padding: 12px 15px;
+    margin: 10px 0;
+  }
+  body #palace #pageMastheadTitle {
+    font-size: 30px;
+  }
+  body dialog.ledger .officeTile {
+    height: 53px;
+    text-align: center;
+    padding: 5px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .officeLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-height: 540px) and (min-width: 741px) {
+  :root {
+    --head: 55px;
+    --desk: 83px;
+    --row: 32px;
+    --spine: 68px;
+  }
+  #palace #persistentHud.imperialBar {
+    grid-template-columns: 172px minmax(0, 1fr) auto;
+    grid-template-rows: 1fr;
+    height: 55px;
+    padding: 0 9px;
+    gap: 8px;
+  }
+  #palace .barTools {
+    grid-area: 1/3;
+    gap: 3px;
+  }
+  #palace .barTools button {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+  }
+  #palace .dragonName {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #palace #reignName {
+    font-size: 12px;
+  }
+  #palace .reignDay {
+    font-size: 12px;
+  }
+  #palace #hudSeason {
+    display: none;
+  }
+  #palace .countLine {
+    grid-area: 1/2;
+  }
+  #palace .countLine > div {
+    font-size: 11px;
+  }
+  #palace .countLine b {
+    font-size: 14px;
+  }
+  #palace .countLine > div i {
+    display: none;
+  }
+  .innerYard {
+    height: calc(max(100dvh, 415px) - var(--head));
+  }
+  .imperialScroll {
+    width: 205px;
+    right: 14px;
+  }
+  .imperialScroll:before,
+  .imperialScroll:after {
+    height: 8px;
+    margin: 0 -5px;
+  }
+  .caseBanner {
+    height: 71px;
+    min-height: 0;
+  }
+  .caseBanner h2 {
+    font-size: 21px;
+    margin: 2px 0 0;
+  }
+  .caseBanner div,
+  .casePage {
+    padding: 7px 9px;
+  }
+  #palace .casePage #chapterClue {
+    font-size: 13px;
+    line-height: 1.35;
+    min-height: 0;
+    margin: 5px 0;
+  }
+  #palace .caseActions .jadeBtn {
+    padding: 5px 10px;
+    min-height: 31px;
+  }
+  .casePage #chapterMarks {
+    height: 3px;
+  }
+  body[data-page="main"] #palace .gameNavShell {
+    height: calc(
+      max(100dvh, 415px) - var(--head) - var(--desk) - var(--row) - 10px
+    );
+    top: calc(var(--head) + 5px);
+    left: 7px;
+  }
+  body[data-page="main"] #palace .gameNavShell .navTabs button[data-page],
+  body[data-page="main"] #palace .gameNavShell #allMinistries {
+    font-size: 13px !important;
+    flex-direction: row;
+    padding: 0 !important;
+    gap: 3px;
+  }
+  body[data-page="main"] #palace .gameNavShell svg {
+    width: 14px;
+    height: 14px;
+  }
+  body[data-page="main"] #palace #hintStrip {
+    top: calc(var(--head) + 5px);
+    padding: 3px 5px 3px 8px;
+    left: 83px;
+    right: 228px;
+    font-size: 12px;
+  }
+  #palace #hintStrip button {
+    font-size: 12px;
+    min-height: 26px;
+  }
+  .messages {
+    bottom: 6px;
+    left: 90px;
+  }
+  #palace button.messageLink {
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+  .courtPointer {
+    top: 53%;
+  }
+  body #palace #openCourtFromMain {
+    padding: 8px 22px !important;
+    min-height: 50px !important;
+    gap: 2px !important;
+  }
+  #openCourtFromMain .hallName {
+    font-size: 21px;
+  }
+  .deskActions {
+    grid-template-columns: 80px minmax(0, 1fr) 94px;
+  }
+  #royalDuties button[data-act] {
+    gap: 2px;
+    padding: 3px 0 6px;
+  }
+  #royalDuties button img {
+    height: 35px;
+  }
+  #royalDuties b {
+    font-size: 14px;
+  }
+  #royalDuties small {
+    font-size: 11px;
+  }
+  #palace #nextMonth {
+    width: 60px;
+  }
+  #palace #nextMonth b {
+    font-size: 17px;
+  }
+  #palace #monthActionBadge {
+    gap: 4px;
+  }
+  #palace #monthActionBadge b {
+    font-size: 16px;
+  }
+  .deskLine .deskLatest,
+  .deskLine .goalLine {
+    font-size: 12px;
+  }
+  #palace #yearButton {
+    font-size: 12px;
+  }
+  .volumeSign {
+    display: none;
+  }
+}
+@media (max-width: 780px) and (orientation: portrait), (max-width: 630px) {
+  body #modal.show {
+    padding: 12px;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit,
+  body #modal.show.portraitScene .dialog.gameStoryDialog.storySplit {
+    display: flex;
+    flex-flow: column;
+    gap: 10px;
+    max-height: calc(100dvh - 32px);
+    width: 100% !important;
+    margin: auto;
+    overflow-y: auto;
+    padding: 0;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit #eventImage,
+  body
+    #modal.show.portraitScene
+    .dialog.gameStoryDialog.storySplit
+    #eventImage {
+    width: 100%;
+    height: clamp(106px, 22dvh, 280px) !important;
+    flex: none;
+    min-height: 106px !important;
+    object-position: 50% 35% !important;
+    border: 0;
+    border-bottom: 1px solid #a58242;
+  }
+  body
+    #modal.show.portraitScene
+    .dialog.gameStoryDialog.storySplit
+    #eventImage {
+    height: clamp(132px, 27dvh, 300px) !important;
+    object-position: 50% 23% !important;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit .storyContentCol {
+    padding: 3px 15px 0;
+    flex: none;
+  }
+  body
+    #modal.show
+    .dialog.gameStoryDialog.storySplit
+    .storyContentCol
+    .eventQueueBanner {
+    padding-bottom: 7px;
+    margin: 0 0 8px;
+  }
+  body
+    #modal.show
+    .dialog.gameStoryDialog
+    .eventQueueBanner
+    :is(.eventQueueDate, .eventQueueCount) {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit h4#eventTitle {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 5px 0 7px;
+  }
+  body
+    #modal.show
+    .dialog.gameStoryDialog.storySplit
+    .storyContentCol
+    #eventText {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit #choices {
+    padding: 2px 14px 17px;
+    align-self: stretch;
+    flex: none;
+    gap: 7px;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit #choices button.choice {
+    font-size: 14px !important;
+    min-height: 45px;
+    padding: 9px 11px !important;
+    gap: 6px;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit #choices .choice small {
+    font-size: 12px;
+    flex-shrink: 1;
+  }
+}
+@media (max-height: 540px) and (min-width: 631px) {
+  body #modal.show .dialog.gameStoryDialog.storySplit,
+  body #modal.show.portraitScene .dialog.gameStoryDialog.storySplit {
+    display: grid;
+    grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+    padding: 0;
+    gap: 8px 0;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit .storyContentCol {
+    padding: 14px 18px 0;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit #choices {
+    padding: 0 18px 15px !important;
+    gap: 6px;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit #choices button.choice {
+    min-height: 38px;
+    font-size: 14px;
+    padding: 8px 10px !important;
+  }
+  body #modal.show .dialog.gameStoryDialog.storySplit h4#eventTitle {
+    font-size: 23px;
+    margin: 4px 0 5px;
+  }
+  body
+    #modal.show
+    .dialog.gameStoryDialog.storySplit
+    .storyContentCol
+    #eventText {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+  body
+    #modal.show
+    .dialog.gameStoryDialog.storySplit
+    .storyContentCol
+    .eventQueueBanner {
+    padding-bottom: 5px;
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 370px) {
+  .volumeSign {
+    display: none;
+  }
+  #palace .barTools {
+    gap: 3px;
+  }
+  #palace #rulerArt {
+    width: 31px;
+    height: 31px;
+  }
+  #palace .headLine .emblem {
+    gap: 6px;
+  }
+  #palace #reignName {
+    font-size: 13px;
+  }
+  #palace .barTools #homeReturn {
+    min-width: 34px;
+    padding: 3px;
+    font-size: 13px;
+  }
+  #palace .barTools button {
+    min-width: 30px;
+    width: 30px;
+    height: 31px;
+  }
+  #palace #hudSeason {
+    display: none;
+  }
+}
+
+/* 人物小传与各司 */
+#page-harem #haremSystemList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 485px), 1fr));
+  gap: 16px;
+}
+#page-harem #haremSystemList .haremCard {
+  display: grid;
+  grid-template-columns: minmax(138px, 33%) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto auto auto;
+  column-gap: 18px;
+  row-gap: 5px;
+  overflow: hidden;
+  padding: 14px;
+}
+#page-harem #haremSystemList .haremCard > * {
+  grid-column: 2;
+}
+#page-harem #haremSystemList .haremCard > .haremPortrait {
+  grid-column: 1;
+  grid-row: 1/8;
+  align-self: stretch;
+  width: 100%;
+  object-fit: cover !important;
+  object-position: 50% 24%;
+  height: 100% !important;
+  aspect-ratio: auto;
+  min-height: 265px;
+  max-height: 440px;
+  margin: 0;
+  border-radius: 2px;
+  border: 1px solid #b38f54;
+}
+#haremSystemList .haremCard > b {
+  font: 400 29px var(--brush);
+  color: #ffdfaa;
+}
+#haremSystemList .haremCard small {
+  font-size: 14px;
+  line-height: 1.6;
+}
+#haremSystemList .haremCard > div:not(.haremActions):not(.favorBar) {
+  font-size: 14px !important;
+  color: #d1bf98 !important;
+}
+#page-harem .haremActions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#page-harem .haremActions button {
+  min-height: 36px;
+  font-size: 14px;
+  padding: 6px 5px;
+}
+#page-court .courtDashboard:not(:has(.courtReportCard)) {
+  grid-template-columns: 1fr;
+}
+#page-court .courtDashboard:not(:has(.courtReportCard)) #courtReportGrid {
+  display: none;
+}
+#page-court .courtDashboard:not(:has(.courtReportCard)) .courtHeroPanel {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  gap: 20px;
+  align-items: center;
+}
+#page-court .courtDashboard:not(:has(.courtReportCard)) .courtHeroImage {
+  height: 210px;
+  background-position: center 57%;
+  margin: auto;
+  width: 100%;
+  border-radius: 3px;
+}
+#palace
+  .gamePage
+  .panel
+  :is(
+    .courtHeroPanel,
+    .courtReportCard,
+    .cityStat,
+    .warStat,
+    .npcThought,
+    .questCard,
+    .intelPanel
+  ) {
+  background: linear-gradient(140deg, #152e34, #0a1c24) !important;
+  border-color: #896f48a6 !important;
+  border-radius: 3px !important;
+}
+#palace
+  .gamePage
+  .panel
+  button:not(:disabled):not(.mapPin):not(.capitalDistrictNode):is(
+    [data-build],
+    [data-ask-minister],
+    [data-quick-war],
+    [data-harem-chat],
+    [data-harem-favor],
+    [data-palace-visit],
+    [data-harem-gift],
+    [data-harem-banquet],
+    [data-harem-garden],
+    #morningCourtBtn,
+    [data-court-report],
+    #haremTabBtn,
+    #childrenTabBtn
+  ) {
+  color: #ffe9ba !important;
+  border: 1px solid #957a50 !important;
+  border-radius: 2px;
+  background: linear-gradient(170deg, #2e5551, #1a393c) !important;
+  box-shadow: none;
+}
+#palace .gamePage .panel button:not(:disabled):hover {
+  filter: brightness(1.17);
+}
+#palace
+  .gamePage
+  .panel
+  button:is(#morningCourtBtn, [data-harem-favor], #haremTabBtn.active) {
+  background: linear-gradient(#a3432a, #6b2019) !important;
+}
+#palace #page-advisors .advisorTop img {
+  width: 108px;
+  height: 138px;
+  object-fit: cover !important;
+  object-position: center 25%;
+  border-radius: 3px;
+}
+#palace .mountains.moonrise .sunHalo {
+  opacity: 0;
+  animation: none;
+}
+#palace .mountains.moonrise:after {
+  background: linear-gradient(0deg, #010913b8, transparent 38%);
+}
+html .quietScene .entrance,
+html.quietScene .pageEntering {
+  animation: none !important;
+}
+dialog.ledger:has(.folioGrid),
+dialog.ledger:has(.folioView) {
+  width: min(92vw, 900px);
+}
+.folioTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.folioTop button {
+  border: 0;
+  border-radius: 2px;
+  font: 600 16px var(--scribe);
+  padding: 9px 16px;
+  box-shadow: none;
+  background: #0a1922;
+  color: #f4d89f;
+}
+.folioTop button[aria-pressed="true"] {
+  background: #8a3224;
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1px #c79e64;
+}
+.folioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+  gap: 12px;
+}
+.folioGrid.landFiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+}
+.folioGrid button {
+  background: #091c22;
+  border: 1px solid var(--edge);
+  box-shadow: none;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  color: #ffedbc;
+}
+.folioGrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+.folioGrid.portraitFiles img {
+  aspect-ratio: 3/4;
+  object-position: center 20%;
+}
+.folioGrid.landFiles img {
+  aspect-ratio: 1.6;
+}
+.folioGrid button span {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: center;
+  padding: 26px 4px 8px;
+  background: linear-gradient(transparent, #091519ef);
+  font: 600 17px var(--scribe);
+  letter-spacing: 0.1em;
+}
+.folioGrid button:hover img {
+  transform: scale(1.06);
+}
+.folioGrid button:hover {
+  border-color: var(--cream);
+}
+.folioView img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  max-height: 58dvh;
+  object-fit: contain;
+  margin: auto;
+}
+.folioView p {
+  text-align: center;
+  line-height: 1.5;
+}
+.endTools.folioReturn {
+  justify-content: center;
+}
+.folioLinks {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 4px;
+}
+@media (max-width: 740px) {
+  #page-harem #haremSystemList .haremCard {
+    display: block;
+    padding: 12px;
+  }
+  #page-harem #haremSystemList .haremCard > .haremPortrait {
+    width: 100%;
+    height: 270px !important;
+    display: block;
+    object-position: 50% 21% !important;
+    margin-bottom: 14px;
+  }
+  #page-court .courtDashboard:not(:has(.courtReportCard)) .courtHeroPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #page-court .courtDashboard:not(:has(.courtReportCard)) .courtHeroImage {
+    height: 145px;
+  }
+  .folioTop {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .folioTop button,
+  .folioReturn button {
+    font-size: 14px;
+    padding: 9px 6px;
+  }
+  .folioGrid {
+    gap: 7px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .folioGrid.landFiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folioGrid button span {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .folioGrid.portraitFiles img {
+    aspect-ratio: 3/5;
+  }
+  .endTools.folioReturn button {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+  #palace #hintStrip button {
+    max-width: 113px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 560px) {
+  .endTools.folioReturn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid;
+    gap: 5px;
+  }
+}
+@media (max-height: 414px) and (min-width: 741px) {
+  :root {
+    --desk: 80px;
+    --head: 51px;
+    --row: 28px;
+  }
+  .innerYard {
+    height: calc(max(100dvh, 364px) - var(--head));
+  }
+  body[data-page="main"] #palace .gameNavShell {
+    height: calc(
+      max(100dvh, 364px) - var(--head) - var(--desk) - var(--row) - 10px
+    );
+  }
+  #palace #persistentHud.imperialBar {
+    height: 51px;
+  }
+  body[data-page="main"] #palace .gameNavShell .navTabs button[data-page],
+  body[data-page="main"] #palace .gameNavShell #allMinistries {
+    font-size: 12px !important;
+  }
+  .messages {
+    bottom: 4px;
+  }
+}
+
+@media (max-width: 400px) and (max-height: 710px) {
+  :root {
+    --desk: 158px;
+    --head: 115px;
+    --dockTop: 45px;
+  }
+  #palace #persistentHud.imperialBar {
+    grid-template-rows: 47px 68px;
+  }
+  .visits,
+  .mountains {
+    height: 171px;
+  }
+  #royalDuties button img {
+    height: 34px;
+  }
+  #royalDuties button[data-act] {
+    gap: 2px;
+  }
+  #palace #monthActionBadge {
+    gap: 4px;
+  }
+  #palace .casePage #chapterClue {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .caseBanner h2 {
+    font-size: 18px;
+  }
+  #chapterBoard {
+    min-height: 111px;
+  }
+  .messages {
+    bottom: 6px;
+  }
+  .courtPointer {
+    top: 36%;
+  }
+  .caseActions {
+    gap: 3px;
+  }
+  #palace .caseActions .jadeBtn {
+    padding: 6px 8px;
+    min-height: 34px;
+  }
+  #palace #hintStrip button {
+    font-size: 12px;
+    max-width: 110px;
+  }
+}

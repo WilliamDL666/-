@@ -1,0 +1,419 @@
+/* 以场景切换为界的短演出，独立于事件结算 */
+#royalEntry .viewThroughDoor,
+#royalEntry .beams,
+#royalEntry .entrance,
+#royalEntry .announced {
+  position: absolute;
+  inset: 0;
+}
+.viewThroughDoor {
+  background: #14262b var(--royal-scene) center/cover no-repeat;
+  filter: saturate(0.91);
+}
+.beams {
+  background: radial-gradient(ellipse at 46% 44%, #ffe2a9cc, transparent 68%);
+  animation: sunThrough 3.25s ease both;
+}
+@keyframes sunThrough {
+  0%,
+  33% {
+    opacity: 0.2;
+  }
+  56% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.1;
+  }
+}
+#royalEntry .entrance {
+  width: 50.05%;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  background: linear-gradient(90deg, #421308, #741e13, #8e2716, #46100b);
+  border: clamp(9px, 1.6vw, 28px) ridge #5f2211;
+  display: flex;
+  align-items: stretch;
+  padding: 1vw;
+  box-shadow:
+    inset 0 0 1px 3px #b8924b,
+    0 0 65px #120906ad;
+  animation: openWing 1.9s cubic-bezier(0.65, 0.02, 0.12, 0.96) 0.35s forwards;
+}
+#royalEntry .leftWing {
+  transform-origin: 0 50%;
+  left: 0;
+  right: auto;
+  --rot: -87deg;
+  --shift: -7%;
+}
+#royalEntry .rightWing {
+  transform-origin: 100% 50%;
+  right: 0;
+  left: auto;
+  --rot: 87deg;
+  --shift: 7%;
+}
+.doorLacquer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-around;
+  border: 4px double #9e6323;
+  box-shadow: inset 0 0 50px #1e0806;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      #b8705322 1px,
+      transparent 5px,
+      transparent 48px,
+      #24090636 52px
+    ),
+    radial-gradient(ellipse at 50% 44%, #972717 6%, #63170f 75%, #39110c);
+}
+.doorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.doorRow i {
+  width: min(3.4vw, 5.4vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 21%,
+    #fff5c3,
+    #e2b04f 13%,
+    #ae6720 41%,
+    #5c2f0d 66%,
+    #bd8839 87%,
+    #d0a554 93%
+  );
+  box-shadow:
+    0 6px 7px #2b0704a6,
+    0 0 0 1px #562a06;
+}
+.lionBoss {
+  width: 11vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: absolute;
+  right: 5%;
+  top: 41%;
+  background: repeating-conic-gradient(
+    #5a2d0c 0deg,
+    #f1c066 10deg,
+    #9c551a 18deg
+  );
+  box-shadow:
+    inset 0 0 0 0.45vw #774310,
+    0 1vw 1vw #18080277;
+  border: 0.24vw solid #e1b667;
+}
+.rightWing .lionBoss {
+  left: 5%;
+  right: auto;
+}
+.lionBoss:before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  background: radial-gradient(
+    ellipse at 39% 21%,
+    #fff7a9,
+    #bb7019,
+    #552608 61%,
+    #ffdc83
+  );
+  border: 0.65vw double #bf8d3c;
+  border-radius: 50%;
+}
+.lionBoss i {
+  position: absolute;
+  inset: 55% 10% -35%;
+  border: 1vw ridge #dea654;
+  border-radius: 50%;
+  box-shadow:
+    0 0.6vw 0.6vw #1b0402ab,
+    inset 0 0.6vw 0.6vw #1b0402a8;
+  transform-origin: 50% 0;
+  animation: knockRing 1.4s 0.56s ease-in-out;
+}
+@keyframes knockRing {
+  30% {
+    transform: rotateX(42deg);
+  }
+  65% {
+    transform: rotateX(-16deg);
+  }
+}
+@keyframes openWing {
+  0% {
+    transform: translateX(0) rotateY(0);
+  }
+  100% {
+    transform: translateX(var(--shift)) rotateY(var(--rot));
+  }
+}
+#royalEntry .announced {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse closest-side,
+    #071522d9,
+    #081c2599 57%,
+    transparent 103%
+  );
+  text-shadow: 0 3px 20px #04101a;
+  animation: appearRite 3.32s ease both;
+  color: #fff1bd;
+}
+.announced .courtLetter {
+  font: 500 clamp(15px, 1.5vw, 21px) var(--scribe);
+  letter-spacing: 0.3em;
+}
+#royalEntry .announced h2 {
+  margin: 0;
+  font: 400 clamp(55px, 8vw, 124px)/1.07 var(--brush);
+  letter-spacing: 0.1em;
+}
+.announced p {
+  font: 600 clamp(17px, 1.8vw, 29px) var(--scribe);
+  margin: 4px 0;
+  letter-spacing: 0.13em;
+}
+.bellStage {
+  font: 400 17px var(--scribe);
+  letter-spacing: 0.4em;
+  color: #f3ddab;
+  border-top: 1px solid #f8eabc88;
+  padding: 14px 20px 0;
+}
+#royalEntry #skipRite {
+  position: absolute;
+  z-index: 4;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 18px;
+  color: #ffe5b2;
+  border: 1px solid #bd9558;
+  background: #091b26e6;
+}
+@keyframes appearRite {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  43%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+#silkTransition.travelling,
+#turnLeaf.turning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 7600;
+  visibility: visible;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity, clip-path;
+}
+#silkTransition.travelling {
+  background: #081c23;
+  animation: sweepCurtain 0.63s cubic-bezier(0.3, 0.08, 0.21, 0.98) both;
+}
+#silkTransition:before,
+#turnLeaf:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #06181f9e, #071b24bd, #08212cc7),
+    var(--scene) center 48% / cover no-repeat;
+  z-index: -1;
+}
+.mistStroke {
+  height: 25%;
+  width: 140%;
+  position: absolute;
+  border: 2px solid #e5ac55;
+  opacity: 0.4;
+  left: -20%;
+  background: linear-gradient(172deg, #1c5f5b, transparent 80%);
+  box-shadow:
+    inset 0 1px #0b1922,
+    inset 0 -3px #ba955a;
+  border-radius: 70% 6% 90% 10%;
+  animation: swirlStroke 0.69s ease;
+}
+.mistA {
+  top: -4%;
+  --sign: 1;
+}
+.mistB {
+  bottom: -5%;
+  --sign: -1;
+}
+@keyframes swirlStroke {
+  from {
+    transform: translateX(calc(56% * var(--sign))) skewX(50deg);
+  }
+  to {
+    transform: translateX(calc(-24% * var(--sign))) skewX(-15deg);
+  }
+}
+.routeName,
+.leafDisc {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-shadow: 0 2px 8px #0a1526;
+}
+.routeName span {
+  border: 1px solid #edc883;
+  background: #99361e;
+  color: #ffe2a8;
+  font: 600 16px var(--scribe);
+  writing-mode: vertical-rl;
+  padding: 6px 3px;
+}
+.routeName strong,
+#turnLeaf strong {
+  font: 400 clamp(35px, 5.2vw, 100px)/1.2 var(--brush);
+  letter-spacing: 0.12em;
+  color: #fff0ba;
+}
+@keyframes sweepCurtain {
+  0% {
+    opacity: 0.78;
+    clip-path: polygon(0 0, 87% 0, 62% 100%, 0 100%);
+  }
+  20%,
+  62% {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    opacity: 0.03;
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 96% 100%);
+    visibility: hidden;
+  }
+}
+#turnLeaf.turning {
+  background: #081822;
+  z-index: 13100;
+  gap: 2dvh;
+  flex-direction: column;
+  animation: monthLeaf 1.22s ease-out both;
+  pointer-events: auto;
+}
+#turnLeaf.turning:before {
+  background:
+    linear-gradient(0deg, #0a1825d9, #0d293da8),
+    var(--scene) center / cover;
+}
+.leafDisc {
+  border: 1px solid #e2b76d;
+  position: relative;
+  border-radius: 100%;
+  width: clamp(75px, 11vw, 148px);
+  aspect-ratio: 1;
+  justify-content: center;
+  outline: 2px solid #a18c5b;
+  outline-offset: 6px;
+  margin: 10px;
+  background: radial-gradient(#15352b, #0e2023);
+  color: #ffdfa1;
+  font: 400 clamp(42px, 7vw, 96px) var(--brush);
+}
+.leafDisc:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 2px dashed #f3ca84;
+  animation: moonwheel 1.25s ease-in-out both;
+}
+#turnLeaf small {
+  font: 500 clamp(19px, 1.8vw, 29px) var(--scribe);
+  letter-spacing: 0.33em;
+  color: #ffecc5;
+}
+@keyframes moonwheel {
+  from {
+    transform: rotate(-100deg);
+  }
+  to {
+    transform: rotate(50deg);
+  }
+}
+@keyframes monthLeaf {
+  0% {
+    opacity: 0.1;
+  }
+  17%,
+  77% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+#inkSeal.pressed {
+  display: block;
+  position: fixed;
+  z-index: 13820;
+  visibility: visible;
+  pointer-events: none;
+  animation: yuSeal 0.39s ease-out both;
+}
+#inkSeal div {
+  background: #972c1a;
+  color: #ffeead;
+  border: 4px double #ffe4a8;
+  padding: 3px 7px;
+  border-radius: 5px;
+  box-shadow: 0 3px 8px #2c0a07a1;
+  font: 400 37px/1 var(--brush);
+}
+@keyframes yuSeal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.6) rotate(-13deg);
+  }
+  27% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.88) rotate(-9deg);
+  }
+  39%,
+  61% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -63%) rotate(-10deg);
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,473 @@
+body.walking {
+  overflow: hidden;
+}
+body #walk {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  color: #fff2cd;
+  background: #081721;
+  font: 16px/1.55 var(--scribe);
+  user-select: none;
+  touch-action: none;
+  text-align: left;
+}
+#walk:not([open]),
+#walk [hidden] {
+  display: none !important;
+}
+#walk::backdrop {
+  background: #061721;
+}
+#walkStage,
+#walkEdges,
+#walkLabels,
+#walkFade {
+  position: absolute;
+  inset: 0;
+}
+#walkStage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+#walkStage canvas:active {
+  cursor: grabbing;
+}
+#walkEdges,
+#walkLabels,
+#walkDot,
+#walkHelp,
+#walkMap {
+  pointer-events: none;
+}
+#walkEdges {
+  background:
+    linear-gradient(#0c101346, transparent 21%, transparent 76%, #07131a96),
+    radial-gradient(ellipse at center, transparent 54%, #100e1733);
+}
+#walkHeader {
+  isolation: isolate;
+}
+#walk .walkHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: absolute;
+  top: clamp(14px, 2.8vh, 34px);
+  left: 2.2%;
+  right: 2.2%;
+  gap: 8px;
+  pointer-events: none;
+}
+#walk .walkWhere {
+  padding: 7px 45px 8px 18px;
+  display: grid;
+  gap: 1px;
+  background: linear-gradient(90deg, #0a2027ed, #15232ccd 78%, transparent);
+  border-left: 3px solid #d6a95f;
+  text-shadow: 0 2px 3px #17120e;
+}
+#walk .walkWhere small {
+  letter-spacing: 0.13em;
+  color: #efce96;
+  font-size: 13px;
+}
+#walk .walkWhere strong {
+  font-size: clamp(20px, 1.8vw, 31px);
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+#walk button {
+  display: inline-flex;
+  gap: 0.45em;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  min-height: 42px;
+  border-radius: 3px;
+  border: 1px solid #d0b782ba;
+  background: linear-gradient(#193139e8, #101f29f2);
+  color: #fff1c7;
+  font: 600 15px/1.5 var(--scribe);
+  box-shadow: 0 4px 14px #08132140;
+  cursor: pointer;
+  pointer-events: auto;
+  letter-spacing: 0.04em;
+}
+#walk button:hover,
+#walk button:focus-visible {
+  background: #75392b;
+  border-color: #f6d48a;
+}
+#walk button:disabled {
+  filter: grayscale(1);
+  opacity: 0.77;
+}
+#walk .walkButtons {
+  display: flex;
+  gap: 9px;
+}
+#walk #walkTask {
+  position: absolute;
+  left: 2.2%;
+  top: calc(clamp(14px, 2.8vh, 34px) + 90px);
+  padding: 8px 16px;
+  background: #0d2029b8;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+}
+#walk #walkTask i {
+  color: #f5b84d;
+  font-style: normal;
+  padding-right: 0.3em;
+}
+#walkTask b {
+  display: block;
+  font-size: 15px;
+  color: #ffdb8c;
+}
+#walkMap {
+  position: absolute;
+  top: calc(clamp(14px, 2.8vh, 34px) + 60px);
+  right: 2.2%;
+  width: clamp(94px, 10.5vw, 162px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #435350d9;
+  border: 3px double #f5d494;
+  box-shadow:
+    0 2px 14px #17120d59,
+    inset 0 0 25px #0e1d2c99;
+}
+#walkDot {
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  background: #fff8dfee;
+  box-shadow: 0 0 5px #110e0a;
+  border-radius: 50%;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+#walkLabels > div {
+  position: absolute;
+  transform: translate(-50%, -60%);
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  text-shadow: 0 2px 4px #020405;
+}
+#walkLabels b {
+  width: 13px;
+  height: 13px;
+  display: block;
+  transform: rotate(45deg);
+  border: 2px solid #fffde3;
+  outline: 1px solid #573613;
+  box-shadow: 0 0 9px #1c1b1d;
+  background: #223940;
+}
+#walkLabels .target b {
+  background: #ffbe35;
+  border-color: #fff3c4;
+  box-shadow:
+    0 0 0 3px #9f5400,
+    0 0 16px 5px #ffca3799;
+}
+#walkLabels span {
+  font: 600 14px/1.3 var(--scribe);
+  white-space: nowrap;
+  background: #151817ab;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+#walkLabels .far:not(.target) span {
+  display: none;
+}
+#walkLabels .far b {
+  width: 10px;
+  height: 10px;
+}
+#walk #walkDo,
+#walk #walkEnd {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 52px;
+  padding: 9px 29px;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  background: linear-gradient(105deg, #22160fe6, #53321af7, #22160fe6);
+  border: 1px solid #edc276;
+  box-shadow:
+    0 1px 15px #170a0470,
+    inset 0 0 0 3px #361a0a,
+    inset 0 0 0 4px #ffd07c61;
+  white-space: nowrap;
+}
+#walk kbd {
+  font:
+    17px Georgia,
+    serif;
+  border: 1px solid #f5ce89;
+  color: #fbe3a1;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+#walkHelp {
+  position: absolute;
+  bottom: max(3%, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #f7eac9;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 5px #000;
+}
+#walkSay {
+  inset: auto 50% max(5%, env(safe-area-inset-bottom)) auto;
+  position: absolute;
+  width: min(89vw, 764px);
+  transform: translateX(50%);
+  background: linear-gradient(130deg, #091d26f7, #173135f5);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 55px #080b0e96,
+    inset 0 0 0 4px #10272c,
+    inset 0 0 0 5px #c9ab6d65;
+  border: 1px solid #ebc581;
+  padding: 24px 32px;
+  max-height: 83dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  box-sizing: border-box;
+}
+#walkSay small {
+  font-size: 13px;
+  color: #cca968;
+  letter-spacing: 0.16em;
+}
+#walkSay h2 {
+  font: 600 25px/1.5 var(--scribe);
+  color: #ffdf9d;
+  margin: 4px 0 8px;
+}
+#walkSay p {
+  white-space: pre-line;
+  font: 17px/1.8 var(--scribe);
+  color: #ffefd7;
+  margin: 6px 0 18px;
+}
+#walkSay > div {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#walkSay button:first-child:not(:only-child) {
+  background: #8c3826;
+}
+#walk #walkFade {
+  background: radial-gradient(ellipse, #17343e, #05131b);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 10vw;
+}
+#walkFade span {
+  font-size: clamp(22px, 4vw, 42px);
+  letter-spacing: 0.18em;
+  color: #f0d09b;
+}
+#walk.afloat
+  :is(#walkLabels, #walkMap, #walkFast, #walkDot, #walkTask, #walkStick),
+#walk.chatting
+  :is(
+    #walkLabels,
+    #walkDot,
+    #walkStick,
+    #walkTask,
+    #walkHelp,
+    #walkFast,
+    #walkLook
+  ) {
+  display: none;
+}
+#walkStick {
+  display: none;
+  width: 96px;
+  height: 96px;
+  position: absolute;
+  left: 6vw;
+  bottom: 12vh;
+  outline: 1px solid #f5deab7d;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 6px #141d2247;
+  background: #0c1b224d;
+  touch-action: none;
+}
+#walkStick b {
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: #eee4c88c;
+  border: 1px solid #fff7e3;
+}
+.journeyLink {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #eac88f;
+  margin: 10px 0 16px;
+  font-size: 14px;
+}
+#palace #courtRoam {
+  background: linear-gradient(90deg, #692c1eed, #582016ed);
+  color: #ffe3a5;
+  border-color: #ffd78a;
+}
+#startOverlay #freeRoam {
+  color: #ffdc8e;
+}
+@media (max-width: 820px), (pointer: coarse) {
+  #walkStick {
+    display: grid;
+    place-items: center;
+  }
+  #walk #walkLook,
+  #walk kbd {
+    display: none;
+  }
+  #walk .walkWhere {
+    padding: 3px 18px 5px 8px;
+  }
+  #walk .walkWhere strong {
+    font-size: 16px;
+    letter-spacing: 0.03em;
+  }
+  #walk .walkWhere small {
+    font-size: 10px;
+    letter-spacing: 0.01em;
+  }
+  #walk button {
+    font-size: 13px;
+    min-height: 35px;
+    padding: 6px 10px;
+    letter-spacing: 0;
+  }
+  #walk .walkButtons {
+    gap: 4px;
+  }
+  #walk #walkTask {
+    top: 70px;
+    font-size: 12px;
+    padding: 5px 9px;
+    max-width: 63vw;
+  }
+  #walkTask b {
+    font-size: 13px;
+  }
+  #walkMap {
+    width: 82px;
+    top: 64px;
+  }
+  #walk #walkDo,
+  #walk #walkEnd {
+    right: 5vw;
+    left: auto;
+    transform: none;
+    bottom: 16vh;
+    min-height: 43px;
+    font-size: 14px;
+    padding: 7px 14px;
+    letter-spacing: 0;
+  }
+  #walkSay {
+    padding: 16px 18px;
+    width: 94vw;
+  }
+  #walkSay p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  #walkSay h2 {
+    font-size: 20px;
+  }
+  #walkSay > div {
+    gap: 6px;
+  }
+  #walkHelp {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  #walkLabels span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 630px) {
+  body #startOverlay .coverFoot {
+    left: 32px;
+    right: 32px;
+  }
+  body #startOverlay .coverFoot button {
+    padding: 0 1px;
+    font-size: 13px;
+    letter-spacing: 0;
+    gap: 2px;
+  }
+  body #startOverlay .coverFoot button span {
+    display: none;
+  }
+  #palace .visits .messages {
+    left: 8px;
+    gap: 4px;
+  }
+  body #palace .messages .messageLink {
+    padding: 0 8px;
+    font-size: 13px;
+    gap: 3px;
+    min-width: auto;
+  }
+  body #palace #courtRoam i {
+    display: none;
+  }
+  #walk .walkHeader {
+    top: 12px;
+  }
+}
+@media (max-width: 365px) {
+  body #palace .messages .messageLink i {
+    display: none;
+  }
+  #walk button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+  #walk .walkWhere strong {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,32 @@
+<dialog id="walk" aria-label="第一人称漫游">
+  <div id="walkStage"></div>
+  <div id="walkEdges"></div>
+  <div id="walkLabels" aria-hidden="true"></div>
+  <header class="walkHeader">
+    <div class="walkWhere">
+      <small id="walkMode"></small><strong id="walkTitle"></strong>
+    </div>
+    <div class="walkButtons">
+      <button id="walkMapBtn" title="G 打开行旅图">行旅图</button>
+      <button id="walkFast"></button
+      ><button id="walkLook" title="F 键切换鼠标跟随">自由视角</button
+      ><button id="walkLeave">退出</button>
+    </div>
+  </header>
+  <div class="wayQuest"><button id="walkTask" title="打开漫游记事"></button><button id="walkLead">带路</button></div>
+  <span id="walkBearing" hidden></span>
+  <canvas
+    id="walkMap"
+    width="260"
+    height="260"
+    aria-label="周围的道路和可交谈的人"
+  ></canvas>
+  <div id="walkDot"></div>
+  <div id="walkStick"><b></b></div>
+  <button id="walkDo" hidden></button>
+  <button id="walkEnd" hidden>靠岸</button>
+  <div id="walkHelp"></div>
+  <section id="walkSay" hidden aria-live="polite"></section>
+  <div id="travelAtlas" hidden></div>
+  <div id="walkFade" hidden></div>
+</dialog>

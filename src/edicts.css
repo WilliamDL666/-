@@ -1,0 +1,378 @@
+/* 奏折与朝册 */
+body #palace #openCourtFromMain {
+  display: flex !important;
+  padding: 12px 29px !important;
+  border-radius: 2px !important;
+  min-height: 62px !important;
+  background: linear-gradient(110deg, #702016, #a33522 48%, #791f15) !important;
+  gap: 5px !important;
+  box-shadow:
+    inset 0 0 0 3px #4e1c11,
+    inset 0 0 0 4px #dcb67693,
+    0 5px 13px #15060388 !important;
+  color: #fff3c7 !important;
+}
+body #palace #openCourtFromMain.cueGlow {
+  outline: 1px solid #ffeba3 !important;
+}
+body #modal.show {
+  background: radial-gradient(ellipse at 48% 46%, #05182186, #031018df);
+  backdrop-filter: blur(5px);
+}
+body #modal.show .dialog.gameStoryDialog.storySplit {
+  max-width: 1070px;
+  width: min(1060px, 94vw) !important;
+  gap: 18px 0;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid #f2d89c;
+  outline: 1px solid #98774766;
+  outline-offset: -7px;
+  background: linear-gradient(
+    100deg,
+    #d7b779,
+    #fbf2db 57%,
+    #f2e2c1 92%,
+    #ddc399
+  ) !important;
+  box-shadow:
+    0 22px 86px #000a,
+    0 0 0 4px #143438,
+    0 0 0 5px #b59058;
+  color: #312518;
+  animation: none;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit.unrolling {
+  animation: unrollEdict 0.44s cubic-bezier(0.21, 0.8, 0.3, 1) both;
+}
+@keyframes unrollEdict {
+  0% {
+    clip-path: inset(-7px 44%);
+    opacity: 0.26;
+  }
+  49% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(-54px -50px);
+    opacity: 1;
+  }
+}
+body #modal.show .dialog.gameStoryDialog.storySplit #eventImage {
+  width: 100%;
+  height: 100% !important;
+  max-height: none !important;
+  border: 0;
+  border-inline-end: 2px solid #b1955d;
+  border-radius: 2px 0 0 2px !important;
+  object-fit: cover !important;
+  aspect-ratio: 1.2;
+  align-self: stretch;
+  min-height: 0 !important;
+  object-position: center center !important;
+}
+body #modal.show.portraitScene .dialog.gameStoryDialog.storySplit {
+  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+}
+body #modal.show.portraitScene .dialog.gameStoryDialog.storySplit #eventImage {
+  aspect-ratio: 4/5;
+  object-position: 50% 21% !important;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit .storyContentCol {
+  padding: 29px 32px 0 31px;
+  color: #332517;
+  background: none;
+  position: relative;
+  align-self: stretch;
+}
+body
+  #modal.show
+  .dialog.gameStoryDialog.storySplit
+  .storyContentCol
+  .eventQueueBanner {
+  padding-bottom: 13px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #ac8d58b0;
+  gap: 8px;
+  color: #58402b;
+}
+body #modal.show .dialog.gameStoryDialog .eventQueueBanner .eventQueueDate,
+body #modal.show .dialog.gameStoryDialog .eventQueueBanner .eventQueueCount {
+  font: 600 14px/1.55 var(--scribe);
+  letter-spacing: 0.06em;
+  color: #79592d;
+  text-shadow: none;
+}
+body #modal.show .dialog.gameStoryDialog .eventQueueBanner .eventQueueCount {
+  color: #87271c;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit h4#eventTitle {
+  color: #2b2620 !important;
+  font: 400 clamp(29px, 2.4vw, 41px)/1.25 var(--brush);
+  text-shadow: none !important;
+  letter-spacing: 0.035em;
+  margin: 8px 0 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit h4#eventTitle:before {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: 0.17em;
+  content: "御";
+  margin-right: 11px;
+  width: 1.48em;
+  height: 1.62em;
+  font: 400 0.6em/1 var(--brush);
+  color: #9e301e;
+  outline: 1px solid #ac4226;
+  outline-offset: -4px;
+  border: 1px solid #97351f;
+  transform: rotate(-6deg);
+  border-radius: 2px;
+}
+body
+  #modal.show
+  .dialog.gameStoryDialog.storySplit
+  .storyContentCol
+  #eventText {
+  color: #372b1f !important;
+  font-family: "Microsoft YaHei", sans-serif;
+  text-shadow: none !important;
+  font-size: 16px !important;
+  line-height: 1.87 !important;
+  white-space: pre-line;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit #choices {
+  margin: 0;
+  padding: 0 32px 30px 31px;
+  align-self: end;
+  gap: 9px;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit .choices button.choice {
+  background: linear-gradient(120deg, #173b41, #164449) !important;
+  border: 1px solid #0f282b !important;
+  box-shadow:
+    inset 0 0 0 2px #143638,
+    inset 0 0 0 3px #b7a76b80,
+    0 2px 4px #2a150c2b;
+  color: #fff2ca;
+  font: 600 16px/1.5 var(--scribe);
+  min-height: 48px;
+  padding: 12px 16px !important;
+  border-radius: 2px !important;
+}
+body
+  #modal.show
+  .dialog.gameStoryDialog.storySplit
+  .choices
+  button.choice:not(:disabled):hover {
+  background: linear-gradient(110deg, #9d3523, #7d241b) !important;
+  box-shadow:
+    inset 0 0 0 2px #57170f,
+    inset 0 0 0 3px #dbab75,
+    0 2px 6px #471a0c38;
+  transform: translateX(-2px);
+}
+body #modal.show .dialog.gameStoryDialog.storySplit .choices .choice small {
+  color: #eddb9f;
+  font-weight: 400;
+  font-size: 14px;
+}
+body #modal.show .dialog.gameStoryDialog.storySplit .choices .choice:before {
+  color: #d6b472;
+}
+body
+  #modal.show
+  .dialog.gameStoryDialog.storySplit
+  .choices
+  button.choice:disabled {
+  opacity: 0.66;
+  filter: grayscale(0.8);
+  cursor: default;
+}
+body dialog.ledger {
+  background: radial-gradient(ellipse at 60% 0, #1d4245, #0b1e29 82%);
+  color: #eee7d3;
+  border: 1px solid #b29358;
+  box-shadow:
+    0 19px 90px #030a11c9,
+    inset 0 0 0 4px #0c1d24,
+    inset 0 0 0 5px #bd9e6044;
+}
+body dialog.ledger header {
+  background: linear-gradient(100deg, #16353d, #102832);
+  border-color: #b08f5d;
+}
+body dialog.ledger .officeTile {
+  background:
+    linear-gradient(90deg, #08131be6, #07131b50),
+    var(--office) 52% 50% / cover;
+  border: 1px solid #bc9a61;
+  color: #fff5cb;
+  text-shadow: 0 2px 4px #061013;
+  font: 500 19px/1.2 var(--scribe);
+  height: 67px;
+  text-align: left;
+  letter-spacing: 0.08em;
+}
+body dialog.ledger .officeTile:hover {
+  filter: brightness(1.34);
+  border-color: #ffe8ac;
+}
+body dialog.ledger .saveRow,
+body .saveRow,
+body .entry {
+  border-color: #a2865455;
+}
+#palace .gamePage:not(#page-main) {
+  color: #e5d9c1;
+}
+#palace .gamePage .panel,
+#palace .fold,
+#manualOverlay .primer article,
+#manualOverlay #ministryList details {
+  background: linear-gradient(128deg, #142e33, #0d222a 74%) !important;
+  border: 1px solid #8e724b99 !important;
+  box-shadow:
+    inset 0 0 0 4px #061d2233,
+    0 7px 17px #020d1360 !important;
+  border-radius: 4px !important;
+}
+#palace
+  .gamePage
+  .panel
+  :is(
+    .person,
+    .officeCard,
+    .cityCard,
+    .eventCard,
+    .devCard,
+    .techCard,
+    .haremCard,
+    .childCard,
+    .courtReport,
+    .advisorCard,
+    .stat,
+    .dailyReminderCard,
+    .storyHistoryCard,
+    .taskCard,
+    .npcLetter,
+    .intelCaseCard,
+    .cityStoryRecord,
+    .actionCard
+  ) {
+  background: linear-gradient(140deg, #193940, #0b1922) !important;
+  border-color: #826b47 !important;
+  border-radius: 4px !important;
+  color: #efe2c8;
+}
+#palace .gamePage .panel :is(.portrait-avatar, .avatar, .personTop .avatar) {
+  border-color: #c39c61;
+  overflow: hidden;
+}
+#palace .gamePage .panel .avatar img {
+  object-position: 50% 25%;
+}
+#palace .gamePage .panel :is(.person, .haremCard, .advisorCard):hover {
+  border-color: #f0cd85 !important;
+}
+#palace .gamePage section h3,
+#palace .fold summary {
+  color: #efce87;
+}
+#palace .gamePage :is(.panel input, .panel select, .panel textarea) {
+  background: #0b1c21;
+  color: #fff0d4;
+  border-color: #7f694c;
+}
+body #palace #pageMasthead {
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(115px, 14dvh, 178px);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #a2814f;
+  box-shadow: 0 10px 24px #060e1266;
+  background:
+    linear-gradient(
+      93deg,
+      #091b23 1%,
+      #091b23d9 26%,
+      #0318222f 73%,
+      #0b18209c 100%
+    ),
+    var(--scene) 50% 48% / cover no-repeat;
+  border-radius: 3px;
+  padding: 18px 27px;
+  margin: 16px 0;
+}
+body #palace #pageMastheadTitle {
+  font: 400 clamp(32px, 3vw, 54px)/1.3 var(--brush);
+  color: #ffedbe;
+  margin-top: 0;
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 10px #041018;
+}
+body #palace #pageMastheadSub {
+  color: #f1deba;
+  font: 500 16px var(--scribe);
+  text-shadow: 0 1px 6px #000;
+}
+#pageMasthead .pageStatusPill {
+  background: #0e2836dc;
+  border: 1px solid #b49969;
+  color: #fff0c8;
+  border-radius: 1px;
+}
+body #palace #pageMastheadRight {
+  display: none;
+}
+body #palace #pageMastheadIcon,
+body #palace #pageEyebrow {
+  display: none !important;
+}
+body[data-page="main"] #palace #pageMasthead {
+  display: none !important;
+}
+body #palace :is(#hintStrip, #fieldClue) {
+  background: linear-gradient(105deg, #17393f, #0c242d);
+  border-color: #987447;
+}
+#manualOverlay {
+  background: #071923;
+}
+#manualOverlay .manualHead {
+  background: #102832;
+}
+body .barTools [data-glyph],
+.deskLatest .insignia {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #palace *,
+  #modal *,
+  #startOverlay *,
+  #origins *,
+  #royalEntry * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html.quietScene :is(#silkTransition, #turnLeaf, #inkSeal) {
+  display: none !important;
+}
+html.quietScene
+  :is(
+    .courtPointer > i b:before,
+    #originCards .screenIn,
+    .sunHalo,
+    #nextMonth.ready,
+    #palace .cueGlow,
+    body #modal.show .dialog.gameStoryDialog.storySplit.unrolling
+  ) {
+  animation: none !important;
+}

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.zip
+*.mp4
+*.webm
+/src/dev.html
+/src/preview.html
+/src/game.html
+/src/帝王养成记·宫阙绘卷.html
+/帝王养成记-*.json
+/saves/

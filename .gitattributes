@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.woff2 binary
+/index.html -text -diff linguist-generated=true
+src/three.min.js -diff linguist-vendored=true
+src/kit.js linguist-vendored=true
+src/kit.css linguist-vendored=true

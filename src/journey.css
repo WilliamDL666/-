@@ -1,0 +1,344 @@
+/* 山河行旅图 */
+#walk .wayQuest {
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  left: 2.2%;
+  top: calc(clamp(14px, 2.8vh, 34px) + 90px);
+  max-width: 69%;
+  border-bottom: 1px solid #d3ae66a3;
+  background: #081a23b8;
+}
+body #walk #walkTask {
+  position: static;
+  max-width: none;
+  background: transparent;
+  padding: 8px 13px;
+  box-shadow: none;
+}
+#walk #walkLead {
+  min-width: 56px;
+  min-height: 36px;
+  margin: 8px 8px 8px 2px;
+  align-self: center;
+  font-size: 14px;
+  padding: 4px 10px;
+  background: #8c3b25c9;
+  color: #ffedc2;
+}
+#walk #walkLead:hover {
+  background: #a34929;
+}
+#walk #walkMapBtn {
+  color: #ffdc92;
+  background: linear-gradient(120deg, #783722f5, #4a241af0);
+}
+#walkBearing {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  color: #fff5d0;
+  letter-spacing: 0.05em;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #102025cb 16%,
+    #102025cf 84%,
+    transparent
+  );
+  padding: 7px 48px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#walk:is(.afloat, .chatting) :is(.wayQuest, #walkBearing, #walkMapBtn),
+#walk.inAtlas
+  :is(
+    #walkMap,
+    #walkLabels,
+    #walkStick,
+    #walkDot,
+    #walkDo,
+    #walkHelp,
+    #walkBearing,
+    .wayQuest,
+    .walkHeader
+  ) {
+  display: none !important;
+}
+#travelAtlas {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 3.7vh 3vw;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  background: #030e15a3;
+  backdrop-filter: blur(9px);
+}
+.atlasBody {
+  width: min(1090px, 94vw);
+  box-sizing: border-box;
+  padding: clamp(16px, 2.1vw, 32px);
+  background: linear-gradient(150deg, #22494b, #132e36 36%, #0c1d2a);
+  box-shadow:
+    0 22px 88px #0008,
+    inset 0 0 0 4px #0c1d24,
+    inset 0 0 0 5px #d5ad5f60;
+  border: 1px solid #ddb96c;
+  color: #e7d9ba;
+}
+.atlasTop,
+.atlasFoot,
+.jadeStamps {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.jadeStamps {
+  margin-left: auto;
+  gap: 7px;
+}
+.jadeStamps span {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 33px;
+  border: 1px solid #a7956970;
+  color: #aca79072;
+  font: 20px var(--scribe);
+  border-radius: 2px;
+  background: #00141833;
+}
+.jadeStamps .stamped {
+  color: #ffe0ab;
+  border: 3px double #ffd99e;
+  background: #9b3725;
+  transform: rotate(-5deg);
+}
+.atlasTop h2 {
+  font: 500 clamp(25px, 2.2vw, 35px) var(--scribe);
+  letter-spacing: 0.14em;
+  color: #ffe6ac;
+  margin: 2px 0 0;
+}
+.atlasTop small {
+  color: #b6d2c6;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.roadGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+#walk button.roadCard,
+body #palace button.roadCard,
+.roadCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-end;
+  overflow: hidden;
+  text-align: left;
+  gap: 4px;
+  line-height: 1.25;
+  height: clamp(145px, 27vh, 233px);
+  min-width: 0;
+  border: 1px solid #ccaa69b5;
+  background: #162831;
+  box-shadow:
+    inset 0 0 0 2px #101c19,
+    0 4px 8px #02091055;
+  padding: 16px;
+  border-radius: 3px;
+  color: #fff0c7;
+  text-shadow: 0 2px 5px #100c0c;
+  cursor: pointer;
+}
+.roadCard:before,
+.roadCard:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: transform 0.45s;
+}
+.roadCard:before {
+  background: var(--county) center center / cover;
+}
+.roadCard:after {
+  background: linear-gradient(0deg, #09151cf5, #08161d8a 31%, transparent 64%);
+  border: 1px solid #050e16a1;
+}
+.roadCard:hover:before,
+.roadCard:focus-visible:before {
+  transform: scale(1.065);
+}
+.roadCard:hover,
+.roadCard:focus-visible {
+  outline: 2px solid #ebcb87;
+  outline-offset: 1px;
+}
+.roadCard strong {
+  color: #fff3ce;
+  letter-spacing: 0.105em;
+  font: 600 clamp(19px, 1.65vw, 28px) var(--scribe);
+}
+.roadCard small {
+  font: normal 14px var(--scribe);
+  color: #f5d9a5;
+}
+.roadCard .routeTag {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  background: #1b3b40ea;
+  color: #ffedc5;
+  padding: 6px 10px;
+  border: 1px solid #b39155;
+  border-top: none;
+  font: 14px var(--scribe);
+}
+.roadCard i {
+  position: absolute;
+  bottom: 14px;
+  right: 11px;
+  color: #ffedc3;
+  font: 15px var(--scribe);
+  padding: 3px 6px;
+  border: 3px double;
+  background: #8c3429;
+  transform: rotate(-5deg);
+}
+.atlasFoot {
+  justify-content: space-between;
+  font-size: 14px;
+}
+#walk .atlasFoot button,
+#walk .atlasTop button {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  #walkBearing {
+    top: auto;
+    bottom: 8%;
+    font-size: 13px;
+    padding: 3px 26px;
+  }
+  #walkHelp {
+    font-size: 13px;
+  }
+}
+@media (max-width: 820px), (pointer: coarse) {
+  #walk .wayQuest {
+    top: 70px;
+    max-width: calc(100vw - 110px);
+  }
+  body #walk #walkTask {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  #walk #walkLead {
+    font-size: 12px;
+    min-width: 42px;
+    padding: 4px;
+  }
+  #walkBearing {
+    bottom: 7.7%;
+  }
+  #walk #walkHelp {
+    font-size: 12px;
+    bottom: 3%;
+  }
+}
+@media (max-width: 700px) {
+  .roadGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 14px 0;
+  }
+  #walk button.roadCard,
+  body #palace button.roadCard,
+  .roadCard {
+    padding: 10px;
+    gap: 2px;
+    height: clamp(120px, 21vh, 200px);
+  }
+  .roadCard strong {
+    font-size: 19px;
+  }
+  .roadCard small {
+    font-size: 12px;
+  }
+  .roadCard .routeTag {
+    font-size: 12px;
+    padding: 4px 7px;
+    left: 7px;
+  }
+  .roadCard i {
+    bottom: 36px;
+    writing-mode: vertical-rl;
+    right: 4px;
+    padding: 2px;
+    font-size: 11px;
+  }
+  .atlasTop,
+  .atlasFoot {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .jadeStamps {
+    gap: 3px;
+  }
+  .jadeStamps span {
+    font-size: 14px;
+    width: 20px;
+    height: 24px;
+  }
+  .atlasTop h2 {
+    font-size: 20px;
+  }
+  .atlasTop small {
+    font-size: 11px;
+  }
+  #walk #walkFast {
+    display: none;
+  }
+  #walk .walkWhere {
+    padding-right: 9px;
+  }
+  #walk #walkMapBtn,
+  #walk #walkLeave {
+    padding-inline: 8px;
+  }
+  #walk .wayQuest {
+    left: 9px;
+  }
+  #walk #walkTask i {
+    display: none;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #walk .wayQuest {
+    top: 68px;
+  }
+  #walk .walkWhere small,
+  #walk #walkBearing {
+    display: none;
+  }
+  #walkMap {
+    width: 72px;
+    top: 65px;
+  }
+  #walk #walkDo {
+    min-height: 37px;
+    font-size: 15px;
+  }
+}

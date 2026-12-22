@@ -1,0 +1,49 @@
+<section class="innerYard" aria-label="御前">
+  <div class="mountains" aria-hidden="true"><img id="hallPainting" alt=""><div class="cloudVeil"></div><span class="sunHalo"></span><canvas id="palaceAir"></canvas></div>
+  <div class="visits">
+    <div class="courtPointer">
+      <button id="openCourtFromMain" title="查看六部奏报，不耗行动">
+        <span class="hallName" id="courtAct">上朝听政</span>
+        <span id="courtCopy">百官已候朝，听政不耗行动。</span>
+      </button>
+      <i><b></b></i>
+    </div>
+    <div class="messages">
+      <button class="messageLink" data-go="inbox"><i data-glyph="mail"></i><span>来信</span><em id="newLetters"></em></button>
+      <button class="messageLink" data-go="quests"><i data-glyph="check"></i><span>任务</span></button>
+      <button class="messageLink" id="rulerNotes"><i data-glyph="scroll"></i><span>国势</span></button>
+      <button class="messageLink" data-walk="court" id="courtRoam"><i data-glyph="lantern"></i><span>3D 漫游</span></button>
+    </div>
+  </div>
+  <div class="imperialScroll">
+    <section id="chapterBoard">
+      <div class="caseBanner"><img id="chapterPicture" alt="漕运疑案"><div><small id="chapterCount"></small><h2 id="chapterTitle"></h2></div></div>
+      <div class="casePage">
+        <div id="chapterMarks" aria-label="主线进度"></div>
+        <p id="chapterClue"></p>
+        <div class="caseActions"><button class="plain" id="chapterJournal"><i data-glyph="book"></i>案卷</button>
+          <button class="jadeBtn" id="readChapter"></button></div>
+      </div>
+    </section>
+  </div>
+  <div class="imperialDesk">
+    <div class="deskLine">
+      <button id="openLog" class="deskLatest"><i data-glyph="scroll"></i><b>起居注</b><span id="lastNote"></span><i data-glyph="forward"></i></button>
+      <div class="goalLine"><span id="yearState"></span><button id="yearButton">查看本纪</button></div>
+    </div>
+    <div class="deskActions">
+      <div id="monthActionBadge"><b>本月行动</b><div id="jadePips"></div><div class="restLabel"><span id="monthActionRemain"></span> / <span id="monthActionMax"></span></div></div>
+      <div id="royalDuties">
+        <button data-act="court"><img data-plate="sigCourt" alt=""><b>上朝理政</b><small>充实国库</small></button>
+        <button data-act="visitMinister"><img data-plate="sigTalent" alt=""><b>寻访名臣</b><small>180 金</small></button>
+        <button data-act="inspect"><img data-plate="sigPass" alt=""><b>微服巡查</b><small>100 金</small></button>
+        <button data-act="visitConsort"><img data-plate="sigPin" alt=""><b>寻访名妃</b><small>120 金</small></button>
+        <button data-act="military"><img data-plate="sigTiger" alt=""><b>整军备战</b><small>320 金</small></button>
+        <button data-act="banquet"><img data-plate="sigWine" alt=""><b>宫廷夜宴</b><small>调养身心</small></button>
+      </div>
+      <button id="nextMonth"><i></i><b>结束<br>本月</b></button>
+    </div>
+    <div id="log" hidden></div>
+  </div>
+</section>
+<div class="belowLeads"><span>大晟国事</span><i></i><button data-go="chronicle">朝野世情 <i data-glyph="forward"></i></button></div>

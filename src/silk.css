@@ -1,0 +1,1049 @@
+/* 行旅篇 */
+
+/* 行旅篇 · 御前 */
+#startOverlay .coverActions {
+  width: clamp(306px, 24vw, 385px);
+}
+#startOverlay .coverActions button.lacquer {
+  display: grid;
+  grid-template-columns: 1.25em 1fr auto;
+  gap: clamp(8px, 0.87vw, 16px);
+  padding: 0 13% 0 9%;
+  text-indent: 0;
+  letter-spacing: 0.13em;
+  align-items: center;
+  text-align: left;
+  white-space: nowrap;
+  --trim: #d5af70;
+  --fill: linear-gradient(114deg, #183d43fa, #0d2029f2 78%);
+  background: var(--trim) !important;
+}
+#startOverlay .coverActions button.lacquer.primarySeal {
+  --fill: linear-gradient(105deg, #af4426, #872818 76%, #65251b);
+  --trim: #f8cf85;
+  color: #fff3cc;
+}
+#startOverlay .coverActions #freeRoam {
+  --fill: linear-gradient(108deg, #255e57, #0b3335);
+  color: #fff1c7;
+}
+#startOverlay .coverActions button.lacquer > span[data-glyph] {
+  position: static;
+  line-height: 1;
+}
+#startOverlay .coverActions button.lacquer > b {
+  font-weight: 600;
+  font-size: 0.99em;
+  letter-spacing: 0.12em;
+}
+#startOverlay .coverActions button.lacquer > small {
+  font: 400 clamp(13px, 1.02vw, 16px)/1.2 var(--scribe);
+  color: #e2c998;
+  letter-spacing: 0.06em;
+  justify-self: end;
+}
+#startOverlay .coverActions button.primarySeal > small {
+  color: #ffecb9;
+}
+#startOverlay .coverActions button.lacquer > i {
+  right: 6.3%;
+  width: 7px;
+  height: 7px;
+}
+#startOverlay .coverActions button.lacquer:hover {
+  translate: 4px 0;
+  filter: brightness(1.2);
+}
+#startOverlay .coverFoot button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-shadow: 0 2px 4px #03090e;
+}
+#startOverlay .coverFoot #guideStartBtn {
+  color: #ffe1a0;
+}
+#persistentHud .countLine > div[role="button"] {
+  cursor: pointer;
+  transition: 0.2s ease;
+  background: linear-gradient(90deg, transparent, #77d8ae08, transparent);
+}
+#persistentHud .countLine > div[role="button"]:is(:hover, :focus-visible) {
+  background: linear-gradient(95deg, #9579411c, #97ccb322);
+  outline: 1px solid #dfbf78a6;
+  outline-offset: -2px;
+}
+#persistentHud .barTools [data-go="guide"] {
+  color: #ffdf94;
+}
+#palace .innerYard #courtRoam {
+  background: linear-gradient(96deg, #235852f5, #11282bf5);
+  color: #fff0c7;
+  border-color: #deb67c;
+}
+body #palace #hintStrip {
+  align-items: center;
+  padding: 6px 9px;
+  gap: 9px;
+  font: 15px/1.45 var(--scribe);
+  border-color: #bba16d;
+  background: linear-gradient(110deg, #153c40fa, #091e2afb);
+  color: #fff1cc;
+}
+body #palace #hintStrip[hidden] {
+  display: none !important;
+}
+body #palace #hintStrip #stepIndex {
+  font-weight: 700;
+  padding: 3px 9px;
+  background: none;
+  border: 0;
+  border-right: 1px solid #f4d59375;
+  box-shadow: none;
+  color: #ffdb8f;
+  border-radius: 0;
+  white-space: nowrap;
+}
+body #palace #hintStrip #showTip,
+body #palace #fieldClue #takeLead {
+  background: linear-gradient(140deg, #a6492d, #7d2e1e);
+  border: 1px solid #dc9c5f;
+  color: #fff3cb;
+  min-height: 33px;
+  border-radius: 3px;
+}
+body #palace #hintStrip #skipTip {
+  background: none;
+  color: #ded5be;
+  box-shadow: none;
+  border: none;
+  white-space: nowrap;
+}
+body #palace #hintStrip button:hover {
+  filter: brightness(1.25);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body #palace button.cueGlow:not(:disabled) {
+  outline: 2px solid #ffe295 !important;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 18px 2px #ffc2648a,
+    inset 0 0 10px #ffea971f !important;
+  scroll-margin: 16vh 0;
+}
+body #palace #royalDuties button.cueGlow {
+  background: radial-gradient(ellipse at 50% 90%, #a669334d, transparent 72%);
+  outline-offset: -3px;
+}
+body #palace .journeyLink {
+  background: linear-gradient(100deg, #184341, #0c202baa);
+  padding: 12px 18px;
+  border: 1px solid #cca56180;
+  border-radius: 3px;
+  flex-wrap: wrap;
+}
+body #palace .journeyLink span {
+  font-size: 14px;
+  color: #decba9;
+}
+#countyGate {
+  padding-top: 4px;
+}
+.countyHead {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 0 0 10px;
+}
+#palace .countyHead h3 {
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.1em;
+  color: #f9e2b5;
+  font: 600 22px var(--scribe);
+}
+.countyHead small {
+  font: 14px var(--scribe);
+  color: #c2d6c7;
+}
+#countyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+body #palace #countyGrid button.roadCard {
+  height: clamp(132px, 18vh, 190px);
+  padding: 12px 15px;
+}
+body #palace #countyGrid button.roadCard strong {
+  font-size: clamp(18px, 1.4vw, 24px);
+}
+body #palace #countyGrid .roadCard small {
+  color: #f2d5a6;
+}
+#palace #page-city .devStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 14px 0 18px;
+  border-block: 1px solid #c3af7842;
+  background: #071f2582;
+}
+#palace #page-city .devStat {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: center;
+  padding: 9px 3px;
+  border: none;
+  border-right: 1px solid #c6ab7244;
+  background: none;
+  border-radius: 0;
+}
+#palace #page-city .devStat small {
+  color: #cec2a6 !important;
+  font: 14px var(--scribe);
+}
+#palace #page-city .devStat b {
+  font: 600 21px var(--scribe);
+  color: #ffd893;
+}
+#palace #page-city .cityDevGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+body #palace .gamePage#page-city .panel .devCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  min-height: 160px;
+  padding: 15px 18px;
+  background:
+    linear-gradient(90deg, #091b22fa 0%, #0f252ad5 43%, #1d35401f 100%),
+    linear-gradient(0deg, #091c24c9, transparent 72%),
+    var(--artwork) 65% 45% / cover !important;
+  border-color: #b89a637d !important;
+  box-shadow: 0 3px 12px #04090d45;
+}
+#palace #page-city .devCard h4 {
+  font: 600 22px var(--scribe);
+  letter-spacing: 0.13em;
+  margin: 0;
+  color: #ffe4b2;
+  text-shadow: 0 2px 5px #121516;
+}
+#palace #page-city .devCard small {
+  font: 15px/1.44 var(--scribe);
+  margin: 0 0 6px;
+  color: #ffefce !important;
+  text-shadow: 1px 1px 4px #040911;
+}
+#palace #page-city .devCard .progressLine {
+  width: 100%;
+  margin: auto 0 5px;
+  height: 3px;
+  background: #0e1d23a6;
+}
+#palace #page-city .devCard .progressLine i {
+  background: #e2c184;
+}
+body #palace #page-city .devCard button[data-build] {
+  min-height: 36px;
+  padding: 5px 8px;
+  width: 100%;
+  background: linear-gradient(108deg, #276560ed, #133d42f7);
+  color: #ffeac2;
+  border: 1px solid #ceac7099;
+  font: 15px var(--scribe);
+  border-radius: 3px;
+}
+body #palace #page-city .devCard button[data-build]:hover {
+  filter: brightness(1.25);
+}
+
+/* 御览手册 */
+body #manualOverlay {
+  display: none !important;
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  padding: clamp(16px, 4vh, 48px) 3vw;
+  overflow: auto;
+  background: radial-gradient(ellipse at 75% 2%, #254547ca, #040e16ef 76%);
+  backdrop-filter: blur(12px);
+  font-family: var(--scribe);
+  color: #f5deb0;
+}
+body #manualOverlay.show {
+  display: block !important;
+}
+#manualOverlay :is(button, input) {
+  font-family: var(--scribe);
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: none;
+  text-shadow: none;
+  border-radius: 3px;
+  min-height: 38px;
+  white-space: normal;
+}
+#manualOverlay button {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 6px 11px;
+}
+#manualOverlay button:before,
+#manualOverlay button:after {
+  display: none;
+}
+#manualOverlay button:hover {
+  filter: brightness(1.2);
+}
+#manualOverlay :is(button, input):focus-visible {
+  outline: 2px solid #dfab5e;
+  outline-offset: 2px;
+}
+.bookFrame {
+  width: min(1150px, 100%);
+  margin: 0 auto;
+  box-shadow:
+    0 26px 86px #020a10b3,
+    0 0 0 4px #0e2830,
+    0 0 0 5px #bd976547;
+  border: 1px solid #c9a462;
+  background: linear-gradient(140deg, #1c4044 0%, #0e2630 40%, #0a1b24);
+  position: relative;
+}
+.bookBar,
+.bookBar > div,
+.bookSearch,
+#bookTabs > button,
+#livePrimer > div:first-child,
+.bookRows > section {
+  display: flex;
+  align-items: center;
+}
+.bookBar,
+#livePrimer > div:first-child,
+.bookRows > section {
+  justify-content: space-between;
+  gap: 18px;
+}
+.bookBar {
+  position: sticky;
+  top: -4vh;
+  z-index: 4;
+  min-height: 78px;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #1b4144, #0f2933);
+  border-bottom: 1px solid #cbac73aa;
+}
+.bookBar > div {
+  gap: 15px;
+}
+.bookBar strong {
+  font: 600 25px var(--scribe);
+  letter-spacing: 0.17em;
+  color: #ffecbe;
+}
+.bookBar small {
+  color: #c7cab8;
+  font-size: 14px;
+  border-left: 1px solid #bfab795c;
+  padding-left: 20px;
+  letter-spacing: 0.14em;
+}
+.bookBar .imprint {
+  position: static;
+  font: 16px var(--scribe);
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+  transform: rotate(-4deg);
+  border: 3px double #ffdc9c;
+  padding: 4px 2px;
+  color: #ffe4ae;
+  background: #953824;
+}
+#manualOverlay #manualReturnBtn {
+  padding: 8px 18px;
+  border: 1px solid #d3ab65ba;
+  background: #0c222be6;
+  color: #f6e2bd;
+  font-size: 16px;
+}
+.bookPages {
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  align-items: stretch;
+  min-height: min(695px, 79vh);
+}
+.bookPages > aside {
+  align-self: start;
+  position: sticky;
+  top: 78px;
+  padding: 22px 13px;
+  min-width: 0;
+}
+#manualOverlay .bookSearch {
+  border: 1px solid #c1ad8061;
+  color: #dcc295;
+  gap: 9px;
+  padding: 0 10px;
+  background: #08192185;
+  margin: 0 2px 19px;
+  border-radius: 2px;
+}
+.bookSearch i {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+}
+#manualOverlay #bookQuery {
+  border: none;
+  background: none;
+  color: #f6e7bf;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0;
+  outline: 0;
+}
+#manualOverlay .bookSearch:focus-within {
+  border-color: #e0c281;
+}
+#bookQuery::placeholder {
+  color: #becabf;
+}
+#bookTabs {
+  display: grid;
+  gap: 4px;
+}
+#manualOverlay #bookTabs button {
+  width: 100%;
+  min-height: 49px;
+  text-align: left;
+  gap: 11px;
+  font-size: 16px;
+  letter-spacing: 0.07em;
+  color: #d9dfd0;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+#bookTabs .insignia {
+  font-size: 19px;
+  color: #ceae72;
+}
+#bookTabs .insignia:last-child {
+  margin-left: auto;
+  font-size: 13px;
+  opacity: 0;
+}
+#manualOverlay #bookTabs [aria-pressed="true"],
+#manualOverlay #bookTabs button:hover {
+  background: linear-gradient(110deg, #37716a9e, #22535240);
+  color: #ffedc6;
+  border-color: #d2ae6969;
+}
+#manualOverlay #bookTabs [aria-pressed="true"] .insignia:last-child {
+  opacity: 1;
+}
+#bookPaper {
+  min-width: 0;
+  color: #302823;
+  background:
+    linear-gradient(110deg, #dfcead30, transparent 16%, #e2cfac54), #f5edd6;
+  box-shadow: inset 8px 0 20px #5d493318;
+}
+#bookPaper .bookVista {
+  box-sizing: border-box;
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      #0b1e28f5,
+      #10232bcc 32%,
+      #10202955 67%,
+      transparent
+    ),
+    var(--vista) center 44% / cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px 4.8%;
+  min-height: clamp(170px, 21vh, 225px);
+  color: #f2e5c8;
+  border-bottom: 3px double #cbb180;
+  text-shadow: 0 1px 4px #0009;
+}
+#bookPaper .bookVista small {
+  font-size: 15px;
+  letter-spacing: 0.26em;
+  color: #ffd37f;
+}
+#bookPaper h1 {
+  padding: 0;
+  margin: 5px 0 7px;
+  color: #ffedc6;
+  font: 600 clamp(25px, 2.3vw, 36px)/1.3 var(--scribe);
+  letter-spacing: 0.13em;
+  text-align: left;
+}
+#bookPaper .bookVista p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff4d7;
+  max-width: min(430px, 80%);
+  margin: 0;
+}
+#bookPaper .bookRows {
+  padding: 6px 4.8% 25px;
+}
+.bookRows > section {
+  border-bottom: 1px solid #907a514d;
+  padding: clamp(14px, 2.27vh, 25px) 0;
+}
+.bookRows > section:last-child {
+  border-bottom: 0;
+}
+#bookPaper .bookRows h3 {
+  font: 700 19px/1.46 var(--scribe);
+  color: #813926;
+  margin: 0 0 5px;
+  letter-spacing: 0.05em;
+  padding: 0;
+  border: none;
+}
+#bookPaper .bookRows h3:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  transform: rotate(45deg);
+  border: 1px solid #9d5535;
+  padding: 2px;
+  margin-right: 11px;
+  margin-bottom: 6px;
+  background: #a8532f;
+  box-shadow:
+    0 0 0 2px #f1e6ca,
+    0 0 0 3px #b98554;
+}
+#bookPaper .bookRows p {
+  color: #423a2d;
+  font: 16px/1.82 var(--scribe);
+  margin: 0;
+}
+#manualOverlay #bookPaper :is([data-route], [data-find], #toggleCoach) {
+  flex-shrink: 0;
+  font-size: 15px;
+  min-height: 36px;
+  font-weight: 500;
+  background: linear-gradient(140deg, #28615e, #103838);
+  color: #fff1cc;
+  border: 1px solid #b59562;
+  padding: 7px 14px;
+}
+#manualOverlay #bookPaper :is([data-find], #toggleCoach) {
+  font-size: 14px;
+  min-height: 32px;
+  padding: 4px 10px;
+  background: #ecdfc0;
+  color: #684525;
+}
+#bookPaper #livePrimer {
+  margin: 18px 4.8% 0;
+  padding: 12px 16px 15px;
+  border: 1px solid #b5986688;
+  background: #fff9e452;
+}
+#livePrimer b {
+  font: 600 18px var(--scribe);
+  letter-spacing: 0.1em;
+  color: #244c44;
+}
+.stepList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 9px;
+  gap: 8px;
+}
+#bookPaper .stepList button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #543224;
+  font-size: 15px;
+  white-space: nowrap;
+  border: 1px solid #b4985f88;
+  background: #e5d7b85e;
+  padding: 6px 1px;
+}
+#bookPaper .stepList button:hover {
+  background: #dec798;
+}
+.stepList em {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ad8152;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  line-height: 1;
+  font-style: normal;
+  color: #884932;
+  font-size: 13px;
+}
+#bookPaper .stepList button.ticked {
+  background: #2761511a;
+  color: #1b524b;
+  border-color: #34645066;
+}
+.stepList .ticked em {
+  background: #255752;
+  color: #ffedc4;
+  border-color: #255752;
+}
+@media (max-width: 1050px) {
+  .stepList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #palace #page-city .cityDevGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  body #palace #countyGrid button.roadCard {
+    padding: 10px;
+  }
+  body #palace #countyGrid button.roadCard small {
+    font-size: 12px;
+  }
+  #countyGrid {
+    gap: 8px;
+  }
+}
+@media (max-width: 840px), (max-height: 620px) {
+  .bookPages {
+    display: block;
+  }
+  .bookPages > aside {
+    position: static;
+    padding: 10px 13px;
+  }
+  #manualOverlay .bookSearch {
+    margin-bottom: 8px;
+  }
+  #bookTabs {
+    display: flex;
+    overflow: auto;
+    scrollbar-width: thin;
+    gap: 5px;
+  }
+  #manualOverlay #bookTabs button {
+    flex: none;
+    width: auto;
+    font-size: 14px;
+    gap: 6px;
+    min-height: 37px;
+    padding: 5px 9px;
+  }
+  #bookTabs .insignia:last-child {
+    display: none;
+  }
+  #manualOverlay.show {
+    padding: 0;
+  }
+  .bookBar {
+    top: 0;
+    min-height: 61px;
+    padding: 7px 14px;
+  }
+  .bookBar strong {
+    font-size: 21px;
+    letter-spacing: 0.09em;
+  }
+  .bookBar > div {
+    gap: 9px;
+  }
+  .bookBar .imprint {
+    font-size: 13px;
+  }
+  .bookBar small {
+    display: none;
+  }
+  #manualOverlay #manualReturnBtn {
+    font-size: 14px;
+    padding: 5px 9px;
+  }
+  .bookFrame {
+    box-shadow: none;
+    border: 0;
+  }
+  #bookPaper .bookVista {
+    padding: 21px 5%;
+    min-height: 155px;
+  }
+  #bookPaper .bookVista p {
+    max-width: 95%;
+    font-size: 14px;
+  }
+  #bookPaper .bookRows p {
+    font-size: 15px;
+  }
+  #bookPaper .bookRows h3 {
+    font-size: 18px;
+  }
+  #bookPaper .bookRows section {
+    gap: 12px;
+  }
+  #palace #page-city .devStat {
+    gap: 4px;
+    align-items: center;
+    flex-direction: column;
+  }
+  #palace #page-city .devStat b {
+    font-size: 17px;
+  }
+  #palace #page-city .devStat small {
+    font-size: 13px;
+  }
+  #palace #page-city .devCard small {
+    font-size: 13px;
+  }
+  body #palace #hintStrip {
+    font-size: 13px;
+    gap: 5px;
+    line-height: 1.45;
+    padding: 6px 8px;
+  }
+  body #palace #hintStrip button {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  body #palace #hintStrip #stepIndex {
+    padding: 2px 5px;
+  }
+}
+@media (max-width: 780px) and (orientation: portrait) {
+  #startOverlay .coverActions {
+    width: min(305px, 79vw);
+  }
+  #startOverlay .coverActions button.lacquer > b {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+  }
+  #startOverlay .coverFoot button {
+    font-size: 14px;
+    letter-spacing: 0;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  #startOverlay .coverFoot {
+    left: 6%;
+    right: 6%;
+  }
+}
+@media (max-width: 760px) {
+  #countyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body #palace #countyGrid button.roadCard {
+    height: 117px;
+  }
+  body #palace #countyGrid button.roadCard strong {
+    font-size: 18px;
+  }
+  #palace .countyHead h3 {
+    font-size: 18px;
+  }
+  #palace .countyHead small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 580px) {
+  #palace #page-city .cityDevGrid {
+    grid-template-columns: 1fr;
+  }
+  body #palace .gamePage#page-city .panel .devCard {
+    min-height: 146px;
+    padding: 12px;
+  }
+  .bookRows > section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #bookPaper #livePrimer {
+    padding: 9px;
+  }
+  #bookPaper .stepList button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .stepList {
+    gap: 6px;
+  }
+  .stepList em {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+  }
+  body #palace #hintStrip {
+    font-size: 12px;
+  }
+  body #palace #hintStrip button {
+    font-size: 12px;
+  }
+  body #palace #hintStrip #showTip {
+    max-width: 79px;
+    white-space: normal;
+    padding: 4px 3px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #startOverlay .coverActions {
+    width: min(373px, 43vw);
+  }
+  #startOverlay .coverActions button.lacquer {
+    display: flex;
+    gap: 0;
+    letter-spacing: 0.05em;
+    padding: 0;
+    justify-content: center;
+  }
+  #startOverlay .coverActions button.lacquer :is(span, small, i) {
+    display: none;
+  }
+  #startOverlay .coverActions button.lacquer > b {
+    font-size: 16px;
+    letter-spacing: 0.05em;
+  }
+  body #palace #hintStrip {
+    font-size: 12px;
+    padding: 4px;
+    gap: 3px;
+  }
+  body #palace #hintStrip button {
+    font-size: 12px;
+  }
+}
+
+/* 目录与手册在长页面也保持可用 */
+body:not([data-page="main"]) #palace #hintStrip {
+  position: sticky;
+  top: var(--menuHeight, 54px);
+  z-index: 108;
+  box-shadow: 0 5px 15px #04121a5c;
+}
+body #palace #page-city .devStats {
+  background: linear-gradient(105deg, #0c222c, #0c2528) !important;
+  border-inline: 0 !important;
+  gap: 0 !important;
+  border-radius: 1px !important;
+  padding: 0 !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+body #palace #page-city .devStats .devStat {
+  border: 0 !important;
+  border-right: 1px solid #d9c0844d !important;
+  background: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body
+  #palace
+  .gamePage
+  .panel
+  :is(
+    .streetStat,
+    .streetStats > div,
+    .streetStory,
+    .cityStoryCard,
+    .streetEpisode,
+    .streetFocusCard,
+    .capitalMapHeader,
+    .intelOpsCard,
+    .armyUnit,
+    .worldSide,
+    .worldLog,
+    .intelStats > div,
+    .intelOperation,
+    .warCard,
+    .warUnit,
+    .courtReportCard,
+    .npcLetter,
+    .cityStoryRecord,
+    .questCard,
+    .cityEventCard,
+    .childCard,
+    .dailyReminderCard,
+    .officeCard,
+    .taskCard,
+    .intelCaseCard,
+    .techCard,
+    .warStat,
+    .cityStat,
+    .actionCard,
+    .stat
+  ) {
+  background: linear-gradient(135deg, #16363c, #0b2129) !important;
+  border-color: #ab905c80 !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 1px 0 #e3d0ac0a,
+    0 4px 10px #070f163b !important;
+}
+body
+  #palace
+  .gamePage
+  .panel
+  :is(.streetStats, .intelStats, .devStats, .armyGrid, .questGrid, .cityDevGrid)
+  small {
+  font: 14px var(--scribe);
+  color: #dbcdad;
+}
+body #palace #page-incognito .streetLead {
+  font-size: 15px;
+  color: #e5d1ac;
+  line-height: 1.75;
+}
+body #palace .gamePage .panel > h3:first-child {
+  letter-spacing: 0.085em;
+  font-size: clamp(19px, 1.5vw, 24px);
+  line-height: 1.45;
+}
+body #palace .gamePage .panel .subnav button {
+  min-height: 39px;
+  font-size: 15px;
+}
+body
+  #palace
+  .gamePage
+  .panel
+  :is(
+    .person,
+    .officeCard,
+    .haremCard,
+    .questCard,
+    .techCard,
+    .intelOpsCard,
+    .warCard,
+    .cityCard
+  ) {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+body
+  #palace
+  .gamePage
+  .panel
+  :is(
+    .person,
+    .officeCard,
+    .haremCard,
+    .questCard,
+    .techCard,
+    .intelOpsCard,
+    .warCard,
+    .cityCard
+  ):hover {
+  border-color: #c5a75cce !important;
+}
+#palace .gameNavShell #allMinistries {
+  color: #f7d898;
+}
+#manualOverlay .bookSearch #bookQuery {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+#manualOverlay .bookSearch #bookQuery:focus {
+  outline: 0 !important;
+}
+body #saveToast {
+  background: linear-gradient(110deg, #173b3ffa, #0b1e29fa) !important;
+  border: 1px solid #d5b474 !important;
+  color: #fff0c4 !important;
+  border-radius: 3px !important;
+  box-shadow: 0 5px 17px #020c1166 !important;
+  pointer-events: none;
+}
+body.manualOpen #saveToast {
+  display: none !important;
+}
+body #manualOverlay .bookBar {
+  top: 0;
+}
+@media (max-width: 840px) {
+  body #startOverlay .coverFoot {
+    left: 9%;
+    right: 9%;
+  }
+  body #palace #hintStrip #showTip {
+    max-width: 108px;
+    padding-inline: 5px;
+    white-space: nowrap;
+  }
+  body #palace #hintStrip #skipTip {
+    padding: 1px;
+    width: 30px;
+  }
+  body #palace #hintStrip #stepIndex {
+    padding: 1px 6px 1px 1px;
+  }
+  body #palace #hintStrip {
+    gap: 5px;
+  }
+  body #palace .journeyLink {
+    padding: 11px 9px;
+    gap: 8px;
+  }
+  body #palace .journeyLink .jadeBtn {
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+  body #palace .journeyLink span {
+    font-size: 13px;
+  }
+  body #palace #page-city .devStat {
+    min-width: 0;
+    padding: 9px 1px !important;
+  }
+  body #palace #page-city .devStat b {
+    font-size: 16px !important;
+  }
+  body #palace #page-city .devStat small {
+    font-size: 12px !important;
+  }
+  body #palace #hintStrip #stepIndex,
+  body #palace #hintStrip #showTip {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  body #startOverlay .coverFoot button {
+    font-size: 12px;
+  }
+  body #startOverlay .coverActions button.lacquer {
+    padding-left: 7%;
+    gap: 5px;
+  }
+  body #startOverlay .coverActions button.lacquer > small {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  body #palace #hintStrip #showTip {
+    white-space: normal;
+    max-width: 64px;
+  }
+}
+@media (max-height: 530px) {
+  body:not([data-page="main"]) #palace #hintStrip {
+    position: static;
+  }
+}

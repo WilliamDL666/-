@@ -1,0 +1,430 @@
+/* 唐纪页面和标题入口 */
+#startOverlay .coverActions {
+  gap: clamp(8px, 1.3vh, 17px);
+}
+#startOverlay .coverActions .lacquer {
+  height: clamp(43px, 6.6vh, 69px);
+}
+#startOverlay #historyGate {
+  background: linear-gradient(90deg, #132e32ed, #235355fa 52%, #132e32ed);
+  border-color: #b39b69;
+}
+#startOverlay #historyGate:hover {
+  filter: brightness(1.22);
+}
+body dialog.ledger:has(.timeBook) {
+  width: 1090px;
+  max-height: 94dvh;
+  padding-bottom: 16px;
+}
+body dialog.ledger:has(.timeBook) > header {
+  padding: 8px 0;
+  margin-bottom: 10px;
+  z-index: 3;
+}
+.timeBook {
+  color: #fff0c9;
+  font-size: 15px;
+}
+.timeBook nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.timeBook button {
+  font-family: inherit;
+}
+.timeBook nav button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  color: #efce90;
+  background: linear-gradient(0deg, #ae905521, transparent);
+  border: 0;
+  border-bottom: 1px solid #be965f88;
+  font-size: 15px;
+  padding: 2px;
+}
+.timeBook nav span {
+  font:
+    18px Georgia,
+    serif;
+  letter-spacing: 0.035em;
+}
+.timeBook nav button.now {
+  color: #ffeeca;
+  background: linear-gradient(0deg, #974a2fbb, #5e392f96);
+  border-color: #fed491;
+}
+.timeBook nav button:enabled:hover {
+  background-color: #93543e99;
+}
+.timeBook nav button:disabled {
+  opacity: 0.6;
+  color: #b1bcb8;
+  cursor: default;
+}
+.tangSpread {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: clamp(16px, 2.35vw, 38px);
+  align-items: center;
+}
+.tangLeft {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tangArt {
+  position: relative;
+  min-height: 320px;
+  flex: auto;
+  box-shadow: 0 4px 16px #02060980;
+  border: 1px solid #c29b60;
+  overflow: hidden;
+}
+.tangArt img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  object-position: 50% 35%;
+}
+.tangArt div {
+  background: linear-gradient(transparent, #140e0bc9 70%, #130c09f2);
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 79px 23px 22px;
+  display: grid;
+  gap: 6px;
+  text-shadow: 0 2px 5px #100906;
+  letter-spacing: 0.14em;
+}
+.tangArt b {
+  font: 500 clamp(24px, 2.2vw, 34px)/1.35 var(--scribe);
+  color: #fff2ca;
+}
+.tangStat {
+  display: flex;
+  justify-content: space-evenly;
+  border: 1px solid #b496645c;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 11px 0;
+  color: #ece1c0;
+  background: #06131a69;
+  font-size: 14px;
+}
+.tangStat b {
+  font:
+    600 21px/1 Georgia,
+    serif;
+  margin-left: 3px;
+  color: #f0c579;
+}
+.tangStat i {
+  font-style: normal;
+  font-size: 13px;
+  display: inline-block;
+  margin-left: 5px;
+}
+.tangStat .rise {
+  color: #93e0b6;
+}
+.tangStat .loss {
+  color: #faab8b;
+}
+.tangSpread article {
+  padding: 7px 0;
+  min-width: 0;
+}
+.tangHead {
+  color: #a7d6c8;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+.timeBook h4 {
+  margin: 9px 0 12px;
+  color: #ffdf99;
+  font: 600 clamp(25px, 2.1vw, 33px)/1.35 var(--scribe);
+  letter-spacing: 0.07em;
+}
+.ledger .timeBook p {
+  font: 17px/1.78 var(--scribe);
+  text-align: justify;
+  color: #f9edda;
+  margin: 12px 0;
+}
+.timeBook blockquote {
+  border-left: 2px solid #d0a661;
+  background: linear-gradient(90deg, #d2c47b13, transparent);
+  color: #f6d294;
+  font: 16px/1.75 var(--scribe);
+  margin: 16px 0;
+  padding: 9px 14px;
+}
+.tangPick {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+.tangPick button {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 5px 9px;
+  text-align: left;
+  padding: 11px 16px 11px 10px;
+  align-items: center;
+  background: linear-gradient(95deg, #26504e80, #13313888);
+  border: 1px solid #9c8b63bd;
+  color: #ffedc8;
+  transition: background 0.18s;
+}
+.tangPick button:enabled:hover,
+.tangPick button:focus-visible {
+  background: linear-gradient(95deg, #823d2dcc, #3c3029b8);
+  border-color: #e6c17e;
+}
+.tangPick button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  background: #0a1a2336;
+}
+.tangPick button span {
+  grid-row: 1/3;
+  place-self: center;
+  font: 20px var(--scribe);
+  border: 1px solid #b8955e9c;
+  color: #f2c781;
+  line-height: 31px;
+  width: 31px;
+  text-align: center;
+}
+.tangPick b {
+  font: 600 17px/1.35 var(--scribe);
+}
+.tangPick small {
+  color: #d0d5ce;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.truth {
+  border-top: 1px solid #ae915163;
+  border-bottom: 1px solid #ae915163;
+  margin: 19px auto;
+  padding: 15px 0 12px;
+}
+.truth b {
+  color: #abe0cc;
+  font: 600 17px var(--scribe);
+}
+.truth a {
+  display: inline-block;
+  margin-left: 8px;
+  color: #e0be82;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+.ledger .timeBook .truth p {
+  font-size: 16px;
+  color: #e6e4d5;
+  margin-bottom: 0;
+}
+.tangControls,
+.timeBook footer,
+.tangWarn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.timeBook footer {
+  margin-top: 16px;
+  color: #b5c2c1;
+  font-size: 13px;
+  border-top: 1px solid #a18b5652;
+  padding-top: 13px;
+}
+.timeBook footer button,
+.tangWarn button {
+  border: 0;
+  background: none;
+  color: #ffdb9a;
+  font-size: 14px;
+}
+.tangWarn {
+  color: #fec28d;
+  font-size: 14px;
+}
+@media (max-width: 780px) {
+  body dialog.ledger:has(.timeBook) {
+    max-width: calc(100vw - 14px);
+    padding: 0 13px 15px;
+  }
+  body dialog.ledger:has(.timeBook) #ledgerTitle {
+    font-size: 25px;
+  }
+  .tangSpread {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tangLeft {
+    gap: 6px;
+  }
+  .tangArt {
+    min-height: clamp(127px, 24vh, 200px);
+  }
+  .tangArt img {
+    object-position: 50% 30%;
+  }
+  .tangArt div {
+    padding: 45px 15px 11px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  .tangArt b {
+    font-size: 20px;
+  }
+  .timeBook nav {
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+  .timeBook nav button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    min-height: 46px;
+  }
+  .timeBook nav span {
+    font-size: 15px;
+  }
+  .tangStat {
+    padding: 6px 2px;
+    font-size: 13px;
+  }
+  .tangStat b {
+    font-size: 17px;
+  }
+  .tangSpread article {
+    padding: 0;
+  }
+  .tangHead {
+    font-size: 12px;
+  }
+  .timeBook h4 {
+    font-size: 23px;
+    margin: 6px 0;
+  }
+  .ledger .timeBook p,
+  .timeBook blockquote,
+  .ledger .timeBook .truth p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 9px 0;
+  }
+  .timeBook blockquote {
+    padding: 6px 9px;
+  }
+  .tangPick {
+    margin-top: 12px;
+    gap: 7px;
+  }
+  .tangPick button {
+    padding: 8px;
+    gap: 3px 7px;
+    grid-template-columns: 34px auto;
+  }
+  .tangPick b {
+    font-size: 16px;
+  }
+  .tangPick small {
+    font-size: 13px;
+  }
+  .timeBook footer {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-height: 700px) {
+  #startOverlay .coverActions {
+    gap: 7px;
+  }
+  #startOverlay .coverActions button.lacquer {
+    height: clamp(35px, 6.9vh, 47px);
+    min-height: 35px;
+  }
+  #startOverlay .volume {
+    margin-bottom: 2.3vh;
+  }
+  #startOverlay .volumeSign {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #startOverlay .coverActions {
+    gap: 6px;
+    grid-template-columns: 1fr 1fr;
+    width: min(373px, 42vw);
+  }
+  #startOverlay .coverActions button.lacquer {
+    height: 11.5vh;
+    letter-spacing: 0.04em;
+    padding: 1px;
+    font-size: clamp(13px, 1.79vw, 17px);
+  }
+  #startOverlay .coverActions button.lacquer span {
+    display: none;
+  }
+  #startOverlay .coverContent {
+    margin-top: -6vh;
+  }
+  .tangArt {
+    min-height: 182px;
+  }
+}
+@media (max-height: 580px) and (orientation: portrait) {
+  #startOverlay .coverContent {
+    margin-bottom: 71px;
+  }
+  #startOverlay .coverActions {
+    gap: 6px;
+  }
+  #startOverlay .lastPlay {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+}
+@media (max-width: 780px) and (orientation: portrait) {
+  #startOverlay .coverScene:after {
+    background: linear-gradient(
+      0deg,
+      #09151c 2%,
+      #081721 27%,
+      #081721d9 37%,
+      #08172166 54%,
+      transparent 69%
+    );
+  }
+  #startOverlay .volumeSign {
+    display: none;
+  }
+  #startOverlay .coverActions .lacquer {
+    height: clamp(39px, 6vh, 57px);
+  }
+  #startOverlay .gameMark h1 {
+    text-shadow: 0 3px 7px #1b130c;
+  }
+  #startOverlay .coverFoot {
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .tangArt {
+    min-height: clamp(122px, 20vh, 180px);
+  }
+}
